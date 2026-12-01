@@ -57,10 +57,11 @@
   year: 2026
   authors_md: '**Sastre M**, **T Lichtenberg**, L Dang, A Piette, HS Wang, M López-Morales, T Wilson, C-É Boukaré, M Herath, N Cowan, MA Al Zaman, MG Barber, C Brinkman-Traverse, N Connors, I Crossfield, L D''Aoust, O Herbort, L Janssen, M Kervazo, O Lammert, Y Miguel, RT Pierrehumbert, A Vazan, JP Wardenier, S Zieba'
   title: 'Thermal Evolution of Lava Planets Across System Ages: Predictions for Hell of a Survey'
-  venue_md: '*The Astrophysical Journal*, in press (2026)'
-  primary_url: https://arxiv.org/abs/2609.20155
+  venue_md: '*The Astrophysical Journal* 1012, 269 (2026)'
+  primary_url: https://doi.org/10.3847/1538-4357/aeb6d9
   links:
     scix: https://scixplorer.org/abs/arXiv:2609.20155
+    doi: https://doi.org/10.3847/1538-4357/aeb6d9
     pdf: https://arxiv.org/pdf/2609.20155
   bibcode: null
   lab_led: true
