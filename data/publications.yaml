@@ -69,6 +69,23 @@
   lay_summary: 'Lava worlds orbit so close to their stars that their surfaces are molten, leading to complex interactions between the magma ocean and any atmosphere. Using the PROTEUS framework, this study predicts the thermal evolution and atmospheric survival for five targets of a major JWST program. The models show that while most of these planets likely end up as bare rocks, those that retain an atmosphere show specific chemical signatures that JWST can detect to reveal their interior state.'
   lay_summary_draft: null
   _raw: null
+- slug: kisvardai-2026-origins
+  section: research
+  subsection: preprints
+  year: 2026
+  authors_md: '**I Kisvárdai**, **T Lichtenberg**, H Nicholls, C Piaulet-Ghorayeb'
+  title: 'Origins of the water-rich atmosphere of the sub-Neptune GJ 9827 d'
+  venue_md: null
+  primary_url: https://arxiv.org/abs/2611.41475
+  links:
+    scix: https://scixplorer.org/abs/arXiv:2611.41475
+    pdf: https://arxiv.org/pdf/2611.41475
+  bibcode: null
+  lab_led: true
+  abstract: 'The sub-Neptune GJ 9827 d has a bulk density between that of rock and of a hydrogen-dominated envelope, and JWST/NIRISS spectroscopy indicates a water-rich, high-mean-molecular-weight atmosphere with no detected carbon-bearing species. Whether such an atmosphere can arise from and survive a magma-ocean stage is unclear. We test whether coupled interior-atmosphere evolution from a fully molten start reproduces the bulk density and atmospheric H₂O and CH₄ abundances of GJ 9827 d at its present age, and which initial conditions this requires. With the PROTEUS framework, we simulated planets spanning primordial hydrogen and carbon inventory, core mass fraction and mantle oxygen fugacity, coupling interior evolution, outgassing, climate, stellar evolution and escape until 5.465 Gyr or atmospheric loss. Nearly half of the completed runs retain an atmosphere to the present age. Mantle redox controls the outcome: at fO₂ ≤ ΔIW−2 most runs lose their atmosphere and survivors keep H₂-CH₄ envelopes, whereas oxidised mantles (≥ ΔIW+2) retain H₂O-dominated envelopes that are too dense. Sixty-eight runs satisfy the density and water constraints, all at ΔIW±0 or +1 with ≥6325 ppmw H. They end with bulk densities of 2.50-3.16 g cm⁻³ and mixed atmospheres of on average 52% H₂O, 45% H₂ and 2% CH₄. The CH₄ upper limit requires C/H ≤ 10⁻². Several matching runs undergo reflation, a >5% density decrease driven by late outgassing of light species (Cesario et al. 2026), which predicts 12-19% atmospheric CH₄. A magma-ocean origin can explain GJ 9827 d if its mantle equilibrated near the iron-wüstite buffer and it formed with ~1 wt% H and C/H ≲ 10⁻³-10⁻² by mass. The atmosphere is a mixed H₂O-H₂ envelope rather than pure steam, consistent with JWST retrievals assuming an H₂/He background.'
+  lay_summary: 'GJ 9827 d is a planet between Earth and Neptune in size, and JWST observations indicate a water-rich atmosphere. Using the PROTEUS framework, this study follows the planet from a fully molten start to its present age; the models match its density and water content only when the mantle has an intermediate oxidation state and the planet formed with about 1% hydrogen by mass. The predicted atmosphere is a mix of water and hydrogen rather than pure steam.'
+  lay_summary_draft: null
+  _raw: null
 - slug: lichtenberg-2026-shrink
   section: research
   subsection: preprints
