@@ -2408,6 +2408,23 @@
   _raw: '**Lichtenberg T** & DRG Schleicher. [Modeling gravitational instabilities in self-gravitating protoplanetary disks
     with adaptive mesh refinement techniques.](https://scixplorer.org/abs/2015A%26A...579A..32L/abstract) *Astronomy & Astrophysics*
     579, A32 (2015). [pdf](https://www.aanda.org/articles/aa/pdf/2014/11/aa24478-14.pdf), [video](http://bit.ly/gi_disk)'
+- slug: lustig-yaeger-2026-geoscience
+  section: reviews
+  subsection: null
+  year: 2026
+  authors_md: 'Lustig-Yaeger J, CM Guimond, H Diamond-Lowe, AM Mandell, PK Byrne, DL Lourenço, S Berdyugina, T Spohn, R Hu, F Miozzi, E Ducrot, **T Lichtenberg**, B-O Demory'
+  title: 'The Geoscience and Observables of Hot Rocky Exoplanets'
+  venue_md: '*Space Science Reviews* 222, 89 (2026)'
+  primary_url: https://doi.org/10.1007/s11214-026-01345-z
+  links:
+    doi: https://doi.org/10.1007/s11214-026-01345-z
+    pdf: https://link.springer.com/content/pdf/10.1007/s11214-026-01345-z.pdf
+  bibcode: null
+  lab_led: false
+  abstract: 'The launch and early success of the James Webb Space Telescope (JWST) have opened the first practical observational window into the atmospheres and surfaces of rocky exoplanets. In the near term, the most accessible targets are warm to hot rocky planets that transit small M-dwarf stars, for which transmission spectra, secondary eclipses, and phase curves can probe the presence or absence of substantial secondary atmospheres. Early JWST observations have produced strong evidence for airless or thin-atmosphere rocky worlds, while robust detections of secondary atmospheres around small M-dwarf planets remain challenging. In this review, we connect these observational constraints to the geoscience of rocky planetary surfaces. We discuss how igneous differentiation, melt fraction, host-star chemical diversity, crustal evolution, and space weathering shape plausible exoplanet surfaces, with Earth-like secondary crusts emerging as a likely common outcome but not the only possible surface state. We review how JWST can test key hypotheses for hot rocky planets, including mapping the cosmic shoreline in M-dwarf systems and assessing whether basaltic surfaces are common. Finally, we highlight the laboratory, Solar System, and observational advances needed to interpret the emerging population of hot rocky worlds.'
+  lay_summary: 'JWST can now test whether hot rocky planets around small red dwarf stars keep an atmosphere; the first results point to bare rocks or planets with only thin atmospheres. This review links these observations to the geology of planetary surfaces: how melting, the composition of the host star and the reworking of the crust set what the surface is made of. It names the laboratory, Solar System and telescope work needed to interpret this growing population of hot rocky worlds.'
+  lay_summary_draft: null
+  _raw: null
 - slug: lichtenberg-2025-constraining
   section: reviews
   subsection: null
