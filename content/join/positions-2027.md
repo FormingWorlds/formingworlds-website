@@ -53,8 +53,8 @@ The Forming Worlds Lab is highly diverse in culture and gender. Our group and th
 
 We offer, in accordance with the Collective Labour Agreement (CAO) for Dutch Universities ([salary tables](https://www.rug.nl/about-ug/work-with-us/new-staff/conditions-of-employment?lang=en)):
 
-- Postdoctoral researcher: a salary in the range of € 3,706 to € 4,925 gross per month, depending on years of experience after the PhD, for a full-time position (1.0 FTE).
-- Research software engineer: the level of the position and the salary depend on qualifications and experience and are open to discussion. As an indication, the salary for a full-time position is in the range of € 3,706 to € 4,925 gross per month (pro rata for a part-time appointment). The position is planned at 0.5 FTE; the extent of the appointment is flexible, and a combination with a second part-time appointment can be discussed.
+- Postdoctoral researcher: a salary in the range of € 3,706 to € 5,760 gross per month, depending on years of experience after the PhD, for a full-time position (1.0 FTE).
+- Research software engineer: the level of the position and the salary depend on qualifications and experience and are open to discussion. As an indication, the salary for a full-time position is in the range of € 3,706 to € 5,760 gross per month (pro rata for a part-time appointment). The position is planned at 0.5 FTE; the extent of the appointment is flexible, and a combination with a second part-time appointment can be discussed.
 - A holiday allowance of 8% of the gross annual income, and an 8.3% year-end bonus.
 - A position for two years, renewable for a third year based on performance.
 - A budget for conference travel and collaboration visits.
