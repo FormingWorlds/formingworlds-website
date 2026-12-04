@@ -81,7 +81,7 @@ Postdoctoral researcher: from September 2027; the starting date is flexible.
 - CV (≤2 pages), with links to code that you wrote or maintain (for example a GitHub or GitLab profile); mark 2 or 3 projects that are particularly relevant to the position, with a short description of your role
 - Motivation letter (≤1 page), including the names and email addresses of 2 referees
 
-Please prepare your application as a single PDF file, following the order stated above. Applications are submitted through the application portal of the University of Groningen, which will come online in mid-December 2026; we will post the link on this page. The application deadline for the postdoctoral position is 21 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. Applications for the research software engineer position are evaluated on a rolling basis until the position is filled. In the case of visa-related travel issues, interviews may be conducted virtually.
+Please prepare your application as a single PDF file, following the order of the list for your position. Applications are submitted through the application portal of the University of Groningen, which will come online in mid-December 2026; we will post the link on this page. The application deadline for the postdoctoral position is 21 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. Applications for the research software engineer position are evaluated on a rolling basis until the position is filled. In the case of visa-related travel issues, interviews may be conducted virtually.
 
 ### Contact
 
