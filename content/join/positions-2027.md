@@ -3,7 +3,7 @@ title: "Postdoc & Research Software Engineer Positions 2027"
 description: "Postdoc and research software engineer positions in the Forming Worlds Lab"
 banner_image: "/img/research/research_exoplanet_atmospheres.webp"
 status: "open"
-deadline: "24 January 2027 (postdoc); rolling (research software engineer)"
+deadline: "21 January 2027 (postdoc); rolling (research software engineer)"
 weight: 4
 aliases:
   - /positions-2027/
@@ -21,11 +21,11 @@ The Forming Worlds Lab co-leads the [Interra Project](https://interra-project.or
 
 ### Postdoctoral Researcher (1.0 FTE)
 
-The postdoctoral researcher will study how the atmospheres of low-mass exoplanets form and evolve through the exchange with the planetary interior, and how this determines the composition, climate, and observable signatures of these worlds. Key topics may include the chemistry of the interior and the outgassing of volatiles, the formation of hazes and clouds in carbon-rich atmospheres, photochemistry, and atmospheric escape. The project will focus on developing and applying novel computer codes to numerically simulate these processes, for interpretation with JWST and future exoplanet surveys. Within this scope you will have the freedom to develop your own research direction.
+The postdoctoral researcher will study how the atmospheres of low-mass exoplanets form and evolve through the exchange with the planetary interior, and how this determines the composition, climate, and observable signatures of these worlds. Key topics may include the formation of hazes and clouds in carbon-rich atmospheres, photochemistry, atmospheric escape, and the chemistry of the interior and the outgassing of volatiles. The project will focus on developing and applying novel computer codes to numerically simulate these processes, for interpretation with JWST and future exoplanet surveys. Within this scope you will have the freedom to develop your own research direction.
 
 ### Research Software Engineer (0.5 FTE, flexible)
 
-Our group develops [PROTEUS](https://github.com/FormingWorlds/PROTEUS), an open-source framework that simulates the evolution of the interiors and atmospheres of low-mass planets over billions of years. PROTEUS is a modular framework with a growing community of users and developers at several institutes. The research software engineer will design the architecture of the framework together with the scientists of the group, as we extend it to new planet compositions and atmospheric processes, among them carbon-rich interiors and hazy atmospheres. Key tasks may include the design of the coupling between physical modules, testing and validation, numerical performance and scalability on high-performance computing systems, documentation and open releases of code and data, and the training of students in software engineering practice.
+Our group develops [PROTEUS](https://github.com/FormingWorlds/PROTEUS), an open-source framework that simulates the evolution of the interiors and atmospheres of low-mass planets over billions of years. PROTEUS is a modular framework with a growing community of users and developers at several institutes. The research software engineer will design the architecture of the framework together with the scientists of the group, as we extend it to new planet compositions and atmospheric processes, among them carbon-rich interiors and hazy atmospheres. Key tasks may include the design of the coupling between physical modules, testing and validation, numerical performance and scalability on high-performance computing systems, documentation and open releases of code and data, and the training of students in software engineering practice. Our group uses AI-assisted software development in its daily work, and the research software engineer will help to set the standards for the testing and review of this code.
 
 ### What Profiles Do We Look For?
 
@@ -45,6 +45,7 @@ We expect a high proficiency in English and good communication skills. We put a 
 - A PhD degree in physics, astronomy, geoscience, computer science, or a related field, or equivalent research experience.
 - A strong record in scientific software development: collaborative development on GitHub, testing and continuous integration, and performance work on high-performance computing systems.
 - Eagerness to work closely with PhD students and postdoctoral researchers, and to train them in software engineering practice.
+- Experience with Julia or Fortran is an advantage.
 
 The Forming Worlds Lab is highly diverse in culture and gender. Our group and the University of Groningen strive to be a university in which students and staff are respected and feel at home, regardless of differences in background, experiences, perspectives, and identities. We believe that working on our core values of inclusion and equality is a joint responsibility and we are constructively working on creating a socially safe environment. Diversity among students and staff members enriches academic debate and contributes to the quality of our teaching and research. We therefore invite applicants from underrepresented groups in particular to apply. For more information, see also the [Diversity and Inclusion Policy](https://www.rug.nl/about-ug/policy-and-strategy/diversity-and-inclusion/) of the University of Groningen and the [Code of Conduct](/code-of-conduct/) of the Forming Worlds Lab.
 
@@ -68,14 +69,19 @@ Postdoctoral researcher: from September 2027; the starting date is flexible.
 
 ### How to Apply
 
-A complete application for either position includes:
+**Postdoctoral researcher: a complete application includes**
 
-- Cover letter (≤2 pages), stating the position you apply for and including the names and email addresses of 2 referees
+- Cover letter (≤2 pages), including the names and email addresses of 2 referees
 - Statement of research and technical experience and interests (≤2 pages)
 - CV (≤4 pages)
 - List of publications and of technical or software projects, in any combination (≤2 pages), with links to code that you wrote or maintain (for example a GitHub or GitLab profile); mark 2 papers or projects that you are most proud of or that are particularly relevant to the position, with a short description of your role
 
-Please upload your application as a single PDF file, following the order stated above, through the application form on [https://www.rug.nl/research/kapteyn/vacatures/](https://www.rug.nl/research/kapteyn/vacatures/). The application deadline for the postdoctoral position is 24 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. Applications for the research software engineer position are evaluated on a rolling basis until the position is filled. In the case of visa-related travel issues, interviews may be conducted virtually.
+**Research software engineer: a complete application includes**
+
+- CV (≤2 pages), with links to code that you wrote or maintain (for example a GitHub or GitLab profile); mark 2 or 3 projects that are particularly relevant to the position, with a short description of your role
+- Motivation letter (≤1 page), including the names and email addresses of 2 referees
+
+Please prepare your application as a single PDF file, following the order of the list for your position. Applications are submitted through the application portal of the University of Groningen, which will come online in mid-December 2026; we will post the link on this page. The application deadline for the postdoctoral position is 21 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. Applications for the research software engineer position are evaluated on a rolling basis until the position is filled. In the case of visa-related travel issues, interviews may be conducted virtually.
 
 ### Contact
 

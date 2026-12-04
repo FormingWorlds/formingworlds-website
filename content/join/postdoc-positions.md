@@ -9,7 +9,7 @@ aliases:
 ---
 
 <div class="my-8" style="background: color-mix(in oklch, var(--color-magma-500), transparent 92%); border: 1px solid color-mix(in oklch, var(--color-magma-500), transparent 60%); border-left: 3px solid var(--color-magma-500); padding: 14px 18px;">
-  <p class="text-magma-300 text-sm" style="margin: 0;">Open now: a postdoctoral position and a research software engineer position. See <a href="/join/positions-2027/">Postdoc &amp; Research Software Engineer Positions 2027</a> for the description and how to apply. The application deadline for the postdoctoral position is 24 January 2027.</p>
+  <p class="text-magma-300 text-sm" style="margin: 0;">Open now: a postdoctoral position and a research software engineer position. See <a href="/join/positions-2027/">Postdoc &amp; Research Software Engineer Positions 2027</a> for the description and how to apply. The application deadline for the postdoctoral position is 21 January 2027.</p>
 </div>
 
 When postdoc positions are available in the group, they will be advertised on this website and the [AAS jobs website](https://jobregister.aas.org). Below, some other potential funding opportunities are listed. However, we are in principle always looking for motivated and ambitious researchers. Therefore, if you are interested in joining the Forming Worlds Lab, please do reach out.
