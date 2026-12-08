@@ -2,6 +2,9 @@ baseURL = 'https://formingworlds.space/'
 languageCode = 'en'
 title = 'Forming Worlds'
 
+# The site uses no categories or tags.
+disableKinds = ['taxonomy', 'term']
+
 # For GitHub Pages preview before custom domain
 # baseURL = 'https://formingworlds.github.io/formingworlds-website/'
 
