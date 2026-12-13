@@ -5,20 +5,26 @@ former site (reference: ``static/img/illustrations/group-photo-04.webp``,
 fitted against its camera original). It has three steps, applied to sRGB
 values in [0, 1]:
 
-1. Saturation: mix each pixel with its Rec. 709 luminance,
-   ``z = L + SATURATION * (rgb - L)``.
+1. Saturation: mix each pixel with ``L = 0.2126 R + 0.7152 G + 0.0722 B``
+   (Rec. 709 weights on the sRGB values), ``z = L + SATURATION * (rgb - L)``.
 2. Tone curve per channel: ``out_c = a0 + a1*z + a2*z**2 + a3*z**3``
    with the coefficients in ``CURVES`` (warm, faded blacks, soft highlights).
 3. Vignette: multiply by ``1 - K * t**P`` with
-   ``t = clip((r - R0) / (1 - R0), 0, 1)``, where ``r`` is the distance from
-   the centre normalised so that each corner is at ``r = 1``.
+   ``t = clip((r - R0) / (1 - R0), 0, 1)`` and
+   ``r = sqrt(((x - w/2) / (w/2))**2 + ((y - h/2) / (h/2))**2) / sqrt(2)``,
+   so the vignette follows the frame's aspect ratio and ``r = 1`` at the corners.
+
+The input is used with its stored pixel values (no ICC conversion), which is
+how the parameters were fitted. Requires numpy and Pillow with WebP support.
 
 Usage
 -----
     python3 scripts/group_photo_filter.py IN [IN ...] --out-dir DIR [--width 1920]
 
-Each input is graded, resized to at most ``--width`` pixels wide (never
-upscaled) and written as ``<stem>.webp`` at quality 90 without metadata.
+Each input is rotated upright from its EXIF orientation, resized to at most
+``--width`` pixels wide (never upscaled), graded and written as
+``<stem>.webp`` at quality 90 without metadata. An existing output file is
+never overwritten.
 Crop the photo before grading, so the vignette sits on the final frame.
 """
 
@@ -26,7 +32,7 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 SATURATION = 0.5016
 CURVES = np.array(
@@ -74,13 +80,15 @@ def main():
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for path in args.inputs:
-        img = Image.open(path)
+        dest = args.out_dir / f"{path.stem}.webp"
+        if dest.exists():
+            raise SystemExit(f"{dest} exists; choose another --out-dir")
+        img = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
         if img.width > args.width:
             img = img.resize(
                 (args.width, round(img.height * args.width / img.width)),
                 Image.LANCZOS,
             )
-        dest = args.out_dir / f"{path.stem}.webp"
         grade(img).save(dest, quality=90, method=6)
         print(dest)
 
