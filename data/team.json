@@ -175,13 +175,16 @@
     "role": "Teaching & research assistant",
     "group": "staff",
     "image": "/img/faces/ioannis-panagiotou.webp",
-    "topics": "Super-Earth climate",
-    "links": {}
+    "topics": "Exoplanets & planetary science",
+    "links": {
+      "github": "ipanagiotou02",
+      "orcid": "0009-0005-9147-0431"
+    }
   },
   {
     "name": "Bruna Fena",
     "slug": "bruna-fena",
-    "role": "Exchange MSc Student 2026",
+    "role": "Exchange MSc Student",
     "group": "alumni",
     "image": "/img/faces/bruna-fena.webp",
     "imagePosition": "center 25%",
