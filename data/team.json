@@ -49,20 +49,6 @@
     }
   },
   {
-    "name": "Bruna Fena",
-    "slug": "bruna-fena",
-    "role": "Exchange MSc Student",
-    "group": "student",
-    "image": "/img/faces/bruna-fena.webp",
-    "imagePosition": "center 25%",
-    "topics": "Hadean Earth climate",
-    "links": {
-      "email": "fena@astro.rug.nl",
-      "github": "brunafena",
-      "linkedin": "bruna-fena"
-    }
-  },
-  {
     "name": "Mara Attia",
     "slug": "mara-attia",
     "role": "SNSF Postdoctoral Fellow",
@@ -184,6 +170,33 @@
     }
   },
   {
+    "name": "Ioannis Panagiotou",
+    "slug": "ioannis-panagiotou",
+    "role": "Teaching & research assistant",
+    "group": "staff",
+    "image": "/img/faces/ioannis-panagiotou.webp",
+    "topics": "Exoplanets & planetary science",
+    "links": {
+      "email": "ioannisesc@gmail.com",
+      "github": "ipanagiotou02",
+      "linkedin": "ioannis-panagiotou-9a72a5438",
+      "orcid": "0009-0005-9147-0431"
+    }
+  },
+  {
+    "name": "Bruna Fena",
+    "slug": "bruna-fena",
+    "role": "Exchange MSc Student",
+    "group": "alumni",
+    "image": "/img/faces/bruna-fena.webp",
+    "imagePosition": "center 25%",
+    "topics": "Hadean Earth climate",
+    "links": {
+      "github": "brunafena",
+      "linkedin": "bruna-fena"
+    }
+  },
+  {
     "name": "Anna Grace Ulses",
     "slug": "anna-grace-ulses",
     "role": "U Washington Visiting PhD Student",
@@ -200,15 +213,6 @@
     "group": "alumni",
     "image": "/img/faces/lorenzo-cesario.webp",
     "topics": "Lava exoplanet observations",
-    "links": {}
-  },
-  {
-    "name": "Ioannis Panagiotou",
-    "slug": "ioannis-panagiotou",
-    "role": "Kapteyn MSc Student 2026",
-    "group": "alumni",
-    "image": "/img/faces/ioannis-panagiotou.webp",
-    "topics": "Super-Earth climate",
     "links": {}
   },
   {

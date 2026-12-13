@@ -37,6 +37,7 @@ static/img/
   brand/             Logos
   illustrations/     Group photos, page illustrations
 hugo.toml            Site config, menus, params
+scripts/group_photo_filter.py  colour grade for slideshow photos (workflow in AGENTS.md)
 ```
 
 ## Design system
