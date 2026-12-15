@@ -69,6 +69,23 @@
   lay_summary: 'Lava worlds orbit so close to their stars that their surfaces are molten, leading to complex interactions between the magma ocean and any atmosphere. Using the PROTEUS framework, this study predicts the thermal evolution and atmospheric survival for five targets of a major JWST program. The models show that while most of these planets likely end up as bare rocks, those that retain an atmosphere show specific chemical signatures that JWST can detect to reveal their interior state.'
   lay_summary_draft: null
   _raw: null
+- slug: vandijk-2026-tides
+  section: research
+  subsection: preprints
+  year: 2026
+  authors_md: '**M van Dijk**, M Farhat, H Nicholls, **T Lichtenberg**'
+  title: 'Multiphase tides in a solidifying Hadean Earth rapidly drive the Moon beyond 20 Earth radii'
+  venue_md: null
+  primary_url: https://arxiv.org/abs/2612.21882
+  links:
+    scix: https://scixplorer.org/abs/arXiv:2612.21882
+    pdf: https://arxiv.org/pdf/2612.21882
+  bibcode: null
+  lab_led: true
+  abstract: 'The Moon formed close to a hot, largely molten Earth, but how a solidifying Earth dissipates the lunar tide remains unclear. We ask how far the Moon recedes during mantle crystallization, how tides alter that crystallization, and whether evection can remove a giant impact''s excess angular momentum (AM). We present Obliqua, a multiphase tidal framework for solid, partially molten and fluid layers, and couple it self-consistently to the interior, atmosphere and outgassing models of PROTEUS, with the coplanar Earth-Moon tidal and evection equations. We vary mantle oxygen fugacity, the Rayleigh drag that damps magma tidal flows, and Earth''s initial spin. For an isolated Earth-Moon system, the Moon recedes rapidly to 22-43 R⊕ (about one-third to two-thirds of its present distance) within 1-10 Myr. This happens in two episodes: first while the Earth''s mantle is molten and fluid drag dominates dissipation, and again as shear dissipation strengthens near the Maxwell relaxation peak of the crystallizing mantle. More reduced mantles outgas atmospheres that slow cooling, prolonging this second episode and the recession. Tidal heating delays crystallization by only 3-8%. Matching Earth''s modeled day length to a later water ocean-tide history gives a handover window that overlaps the ages of Hadean zircons interpreted as evidence for surface water. With solar perturbations included, the evection resonance sheds less than half the initial excess AM left by a high-AM impact, even with quasi-resonance after capture. Reproducing the present system therefore requires another mechanism for AM loss or a Moon-forming impact that leaves less AM.'
+  lay_summary: 'When the Moon formed, it orbited close to a hot, largely molten Earth. This study couples a new model for tides in solid, partly molten and fluid rock to the PROTEUS framework and finds that the Moon moves out to about one-third to two-thirds of its present distance within 1 to 10 million years, while the Earth''s mantle solidifies. A resonance with the Sun removes less than half of the excess angular momentum left by a giant impact with high angular momentum, so another process must explain the present Earth-Moon system.'
+  lay_summary_draft: null
+  _raw: null
 - slug: kisvardai-2026-origins
   section: research
   subsection: preprints
