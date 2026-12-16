@@ -78,7 +78,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
 <!-- Tailwind CSS processed by Hugo Pipes -->
-{{ with resources.Get "css/main.css" | css.TailwindCSS }}
+{{ with resources.Get "css/main.css" | css.TailwindCSS | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}
 
