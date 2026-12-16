@@ -386,6 +386,8 @@ img:not([data-slide]):not(.loaded) { opacity: 0; }
 .prose-content ol    { @apply list-decimal pl-6 mb-4 space-y-1; }
 .prose-content a     { color: var(--color-signal-300); border-bottom: 1px solid color-mix(in oklch, currentColor, transparent 60%); }
 .prose-content a:hover { border-bottom-color: currentColor; }
+.prose-content .apply-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.75rem; }
+.prose-content .apply-buttons a.btn-primary { color: #fff; border-bottom: 0; white-space: normal; }
 .prose-content strong { @apply text-ink-100; font-weight: 500; }
 .prose-content blockquote {
   @apply pl-4 italic text-ink-400 my-6;

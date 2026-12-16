@@ -69,6 +69,13 @@ Postdoctoral researcher: from September 2027; the starting date is flexible.
 
 ### How to Apply
 
+Apply through the application portal of the University of Groningen, one link per position:
+
+<div class="apply-buttons">
+  <a href="https://werkenbij.rug.nl/vacature/postdoctoral-position-on-the-atmospheric-and-interior-evolution-of-low-mass-exoplanets-2696/" class="btn-primary btn-lg">Apply: Postdoctoral Researcher (RUG portal) →</a>
+  <a href="https://werkenbij.rug.nl/vacature/research-software-engineer-for-exoplanet-evolution-models-2712/" class="btn-primary btn-lg">Apply: Research Software Engineer (RUG portal) →</a>
+</div>
+
 **Postdoctoral researcher: a complete application includes**
 
 - Cover letter (≤2 pages), including the names and email addresses of 2 referees
