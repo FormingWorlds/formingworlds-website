@@ -3,7 +3,7 @@ title: "Postdoc & Research Software Engineer Positions 2027"
 description: "Postdoc and research software engineer positions in the Forming Worlds Lab"
 banner_image: "/img/research/research_exoplanet_atmospheres.webp"
 status: "open"
-deadline: "21 January 2027 (postdoc); rolling (research software engineer)"
+deadline: "24 January 2027"
 weight: 4
 aliases:
   - /positions-2027/
@@ -53,8 +53,8 @@ The Forming Worlds Lab is highly diverse in culture and gender. Our group and th
 
 We offer, in accordance with the Collective Labour Agreement (CAO) for Dutch Universities ([salary tables](https://www.rug.nl/about-ug/work-with-us/new-staff/conditions-of-employment?lang=en)):
 
-- Postdoctoral researcher: a salary in the range of € 3,706 to € 4,925 gross per month, depending on years of experience after the PhD, for a full-time position (1.0 FTE).
-- Research software engineer: the level of the position and the salary depend on qualifications and experience and are open to discussion. As an indication, the salary for a full-time position is in the range of € 3,706 to € 4,925 gross per month (pro rata for a part-time appointment). The position is planned at 0.5 FTE; the extent of the appointment is flexible, and a combination with a second part-time appointment can be discussed.
+- Postdoctoral researcher: a salary in the range of € 4,251 to € 6,682 gross per month, depending on qualifications and years of experience after the PhD, for a full-time position (1.0 FTE).
+- Research software engineer: the level of the position and the salary depend on qualifications and experience and are open to discussion. As an indication, the salary for a full-time position is in the range of € 3,706 to € 6,682 gross per month (pro rata for a part-time appointment). The position is planned at 0.5 FTE; the extent of the appointment is flexible, and a combination with a second part-time appointment can be discussed.
 - A holiday allowance of 8% of the gross annual income, and an 8.3% year-end bonus.
 - A position for two years, renewable for a third year based on performance.
 - A budget for conference travel and collaboration visits.
@@ -69,6 +69,13 @@ Postdoctoral researcher: from September 2027; the starting date is flexible.
 
 ### How to Apply
 
+Apply through the application portal of the University of Groningen, one link per position:
+
+<div class="apply-buttons">
+  <a href="https://werkenbij.rug.nl/vacature/postdoctoral-position-on-the-atmospheric-and-interior-evolution-of-low-mass-exoplanets-2696/" class="btn-primary btn-lg" target="_blank" rel="noopener">Apply: Postdoctoral Researcher (RUG portal) →</a>
+  <a href="https://werkenbij.rug.nl/vacature/research-software-engineer-for-exoplanet-evolution-models-2712/" class="btn-primary btn-lg" target="_blank" rel="noopener">Apply: Research Software Engineer (RUG portal) →</a>
+</div>
+
 **Postdoctoral researcher: a complete application includes**
 
 - Cover letter (≤2 pages), including the names and email addresses of 2 referees
@@ -81,7 +88,7 @@ Postdoctoral researcher: from September 2027; the starting date is flexible.
 - CV (≤2 pages), with links to code that you wrote or maintain (for example a GitHub or GitLab profile); mark 2 or 3 projects that are particularly relevant to the position, with a short description of your role
 - Motivation letter (≤1 page), including the names and email addresses of 2 referees
 
-Please prepare your application as a single PDF file, following the order of the list for your position. Applications are submitted through the application portal of the University of Groningen, which will come online in mid-December 2026; we will post the link on this page. The application deadline for the postdoctoral position is 21 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. Applications for the research software engineer position are evaluated on a rolling basis until the position is filled. In the case of visa-related travel issues, interviews may be conducted virtually.
+Please prepare your application as a single PDF file, following the order of the list for your position. Submit it through the application portal of the University of Groningen, for the [postdoctoral researcher](https://werkenbij.rug.nl/vacature/postdoctoral-position-on-the-atmospheric-and-interior-evolution-of-low-mass-exoplanets-2696/) position or for the [research software engineer](https://werkenbij.rug.nl/vacature/research-software-engineer-for-exoplanet-evolution-models-2712/) position. The application deadline for both positions is 24 January 2027, 23:59 Dutch local time (CET); interviews are planned for February 2027. In the case of visa-related travel issues, interviews may be conducted virtually.
 
 ### Contact
 
