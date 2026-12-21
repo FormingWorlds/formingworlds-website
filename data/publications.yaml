@@ -1,3 +1,20 @@
+- slug: nicholls-2026-retrievals
+  section: research
+  subsection: published
+  year: 2026
+  authors_md: '**Nicholls H**, **T Lichtenberg**, B Riegler, R Calder, V Fortuin'
+  title: Constraining exoplanet lifetimes through asynchronous Bayesian optimisation
+  venue_md: '*The Astrophysical Journal*, in press (2026)'
+  primary_url: https://arxiv.org/abs/2607.25845
+  links:
+    scix: https://scixplorer.org/abs/arXiv:2607.25845
+    pdf: https://arxiv.org/pdf/2607.25845
+  bibcode: null
+  lab_led: true
+  abstract: 'Static retrieval frameworks are leading tools for interpreting exoplanet observations, yet time-independent modelling leaves them prone to degeneracy and unable to resolve exoplanets'' histories. The compositions and structures of surveyed super-Earth and sub-Neptune sub-populations remain unclear, but shaped by physics acting across Gyr timescales. Interpreting these planets as static non-evolving snapshots allows multiple scenarios to explain their observed properties. We develop a parameter inference framework, built on asynchronous Bayesian optimisation to efficiently dispatch a multi-physics forward model, resolving exoplanets'' evolving properties from their initial magma ocean conditions to the present day. By building Bayesian optimisation into the PROTEUS simulation framework, sensitive coupled interior-atmosphere interactions are naturally resolved and interpretations are constrained to physically permissible scenarios. We test evolutionary inference with three exoplanet prototypes: a young sub-Neptune, an older super-Earth, and a warm terrestrial planet - representative of the surveyed exoplanet population. Evolutionary forward models jointly infer their mantle redox conditions, metallic core fractions, and early volatile inventories from spectroscopically accessible observables. Some scenarios remain subject to well-established degeneracies between core fractions and volatile budgets. Terrestrial-mass exoplanets benefit from strong observable-parameter correlations that lift these degeneracies; we recover post-formation volatile inventories within an order of magnitude. Exoplanet science is primed for incoming JWST, PLATO, Roman, and ELT data - observations which necessitate careful interpretation. Adoption of time-evolved models lifts interpretive degeneracies, providing the means to understand the deep interiors and lifetime histories of worlds throughout our galaxy.'
+  lay_summary: 'Most tools for interpreting exoplanet observations treat a planet as a fixed snapshot, which leaves several very different histories able to explain the same measurements. This study builds an inference method that instead simulates a planet''s full evolution, from its molten early state to the present day, and searches for the starting conditions that reproduce what telescopes see. Tested on a young sub-Neptune, an older super-Earth, and a warm rocky planet, it infers mantle chemistry, core size, and the original volatile budget. Some cases stay ambiguous, but for the rocky planet the early volatile inventory is recovered to within a factor of ten.'
+  lay_summary_draft: null
+  _raw: null
 - slug: nicholls-2026-chili
   section: research
   subsection: published
@@ -152,23 +169,6 @@
   lab_led: true
   abstract: 'A planet''s atmosphere, heated by starlight, can flow off as a wind, taking some gases and leaving others in unknown proportions. Yet this selection wrote the noble-gas records of the terrestrial planets, and decides which gases hot exoplanets keep. We solve this fractionated escape problem for arbitrary composition: a wind sorts gases only for secondary, hydrogen-poor atmospheres, and removes primary, hydrogen-rich atmospheres wholesale. The algebraic solution recovers every published formula as special cases. It provides a unified interpretation of atmospheric evolution across the Solar System and exoplanets. Fractionating argon on Mars stripped carbon while sparing krypton, Venus'' retained argon constrains the wind intensity that removed its water, Earth''s xenon record excludes a neutral wind. The same solution ranks the rocky exoplanets under JWST observation by the gases they can keep.'
   lay_summary: 'When starlight drives an atmospheric wind from a planet, it can selectively strip lighter gases while leaving heavier ones behind. This study solves how hydrodynamic escape sorts gas mixtures of any composition, showing that winds fractionate secondary, hydrogen-poor atmospheres while removing hydrogen-rich primary envelopes wholesale. The exact algebraic solution explains the noble-gas records of Earth, Venus, and Mars, and predicts which volatile gases hot rocky exoplanets can retain under stellar irradiation.'
-  lay_summary_draft: null
-  _raw: null
-- slug: nicholls-2026-retrievals
-  section: research
-  subsection: preprints
-  year: 2026
-  authors_md: '**Nicholls H**, **T Lichtenberg**, B Riegler, R Calder, V Fortuin'
-  title: Constraining the lives and times of exoplanets through evolutionary Bayesian retrievals
-  venue_md: null
-  primary_url: https://arxiv.org/abs/2607.25845
-  links:
-    scix: https://scixplorer.org/abs/arXiv:2607.25845
-    pdf: https://arxiv.org/pdf/2607.25845
-  bibcode: null
-  lab_led: true
-  abstract: 'Static retrieval frameworks are leading tools for interpreting exoplanet observations, yet time-independent modelling leaves them prone to degeneracy and unable to resolve exoplanets'' histories. The compositions and structures of surveyed super-Earth and sub-Neptune sub-populations remain unclear, but are shaped by physics acting across Gyr timescales. Interpreting these planets as static non-evolving snapshots allows multiple degenerate scenarios to explain their observed properties. We develop a generalised parameter retrieval framework, built on asynchronous Bayesian optimisation to efficiently dispatch a multi-physics forward-model, resolving exoplanets'' evolving properties from their initial magma ocean conditions to the present day. By building Bayesian retrievals into the PROTEUS framework, sensitive coupled interior-atmosphere interactions are naturally resolved and interpretations are constrained to physically permissible scenarios. We test evolutionary retrievals with three exoplanet prototypes: a young sub-Neptune, an older super-Earth, and a warm terrestrial planet - representative of the surveyed exoplanet population. Evolutionary retrieval jointly infers their mantle redox conditions, metallic core fractions, and early volatile inventories from spectroscopically accessible observables. Some scenarios remain subject to well-established degeneracies between core fractions and volatile budgets. Terrestrial-mass exoplanets benefit from strong observable-parameter correlations that lift these degeneracies; we recover post-formation volatile inventories with <20 percent error. Exoplanet science is primed for incoming JWST, PLATO, Roman, and ELT data - observations which necessitate careful interpretation. Adoption of time-evolved models lifts interpretive degeneracies, providing the means to understand the deep interiors and lifetime histories of worlds throughout our galaxy.'
-  lay_summary: 'Most tools for interpreting exoplanet observations treat a planet as a fixed snapshot, which leaves several very different histories able to explain the same measurements. This study builds a retrieval method that instead simulates a planet''s full evolution, from its molten early state to the present day, and searches for the starting conditions that reproduce what telescopes see. Tested on a young sub-Neptune, an older super-Earth, and a warm rocky planet, it recovers mantle chemistry, core size, and the original volatile budget, with the rocky planet''s early volatile inventory pinned down to better than 20 percent.'
   lay_summary_draft: null
   _raw: null
 - slug: turner-2026-composition
