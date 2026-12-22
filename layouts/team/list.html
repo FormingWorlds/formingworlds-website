@@ -67,6 +67,7 @@
     const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     let current = 0;
     let target = null;
+    let pendingAuto = false;
     let dir = 1;
     let tries = 0;
     let inView = false;
@@ -80,10 +81,14 @@
 
     function syncTimer() {
       stopTimer();
+      if (reducedMotion.matches && pendingAuto && target !== null) {
+        target = null;
+        pendingAuto = false;
+      }
       if (inView && !document.hidden && !reducedMotion.matches && target === null && failed.size < n - 1) {
         timer = setTimeout(function() {
           timer = null;
-          request(current + 1, 1);
+          request(current + 1, 1, true);
         }, 5000);
       }
     }
@@ -91,6 +96,13 @@
     function isGood(img) { return img.complete && img.naturalWidth > 0; }
 
     function reveal(idx) {
+      if (pendingAuto && reducedMotion.matches) {
+        target = null;
+        pendingAuto = false;
+        tries = 0;
+        syncTimer();
+        return;
+      }
       if (idx !== current) {
         slides[current].classList.replace('opacity-100', 'opacity-0');
         slides[current].setAttribute('aria-hidden', 'true');
@@ -100,6 +112,7 @@
         caption.textContent = captions[current];
       }
       target = null;
+      pendingAuto = false;
       tries = 0;
       loadSlide(current + 1);
       loadSlide(current - 1);
@@ -159,8 +172,9 @@
       return img;
     }
 
-    function request(next, stepDir) {
+    function request(next, stepDir, isAuto) {
       stopTimer();
+      pendingAuto = Boolean(isAuto);
       dir = stepDir;
       tries = 0;
       skipFailed(next);
@@ -171,11 +185,11 @@
 
     prevBtn.addEventListener('click', function() {
       const base = target !== null ? target : current;
-      request(base - 1, -1);
+      request(base - 1, -1, false);
     });
     nextBtn.addEventListener('click', function() {
       const base = target !== null ? target : current;
-      request(base + 1, 1);
+      request(base + 1, 1, false);
     });
 
     document.addEventListener('visibilitychange', syncTimer);
