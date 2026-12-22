@@ -146,6 +146,7 @@
     openHashDetails();
   })();
 </script>
+{{ if .IsNode }}
 {{ $sameAs := slice }}
 {{ with .Params.github }}{{ $sameAs = $sameAs | append (printf "https://github.com/%s" .) }}{{ end }}
 {{ with .Params.linkedin }}{{ $sameAs = $sameAs | append (printf "https://linkedin.com/in/%s" .) }}{{ end }}
@@ -163,4 +164,5 @@
 {{ with .Params.email }}{{ $person = merge $person (dict "email" (printf "mailto:%s" .)) }}{{ end }}
 {{ if gt (len $sameAs) 0 }}{{ $person = merge $person (dict "sameAs" $sameAs) }}{{ end }}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{ end }}
 {{ end }}
