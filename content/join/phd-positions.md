@@ -10,7 +10,7 @@ aliases:
 
 Do you want to join the Forming Worlds Lab? When specific positions are available, you will find them advertised on this website, and typically on the [AAS jobs register](https://jobregister.aas.org). Generally, PhD positions are open irregularly, depending on the current funding situation. If you are interested in whether an opening will become available in the upcoming months, we encourage you to get in touch. On the following website, you will find some information on the group, the Kapteyn Institute, the abilities we look for typically, and options for finding funding for PhD positions outside of advertised positions.
 
-### Funding Opportunities for PhD Positions
+<h2 class="prose-as-h3" id="funding-opportunities-for-phd-positions">Funding Opportunities for PhD Positions</h2>
 
 In some cases, international institutions or grant agencies, the University of Groningen, or ministries of education and research of specific countries support PhD projects. For example, the following websites can help in finding scholarship opportunities that may apply to you:
 
@@ -20,7 +20,7 @@ In some cases, international institutions or grant agencies, the University of G
 
 If you found a potential opportunity for funding, and are interested in applying to such an opening for a PhD in our group, please get in touch.
 
-### What Abilities Do We Look For in PhD Candidates?
+<h2 class="prose-as-h3" id="what-abilities-do-we-look-for-in-phd-candidates">What Abilities Do We Look For in PhD Candidates?</h2>
 
 PhD projects in the Forming Worlds Lab operate within the highly cross-disciplinary spectrum of planetary and exoplanetary sciences. We seek motivated and ambitious students with a strong background in the physical sciences or geosciences, including, but not limited to, physics, astronomy, geophysics, geochemistry, atmospheric science, or computational science. Further interdisciplinary training throughout the PhD program will familiarise you with the areas you have not been specialising in during your undergraduate studies.
 
@@ -30,7 +30,7 @@ Dutch language skills are welcome but not essential. English is the common langu
 
 Diversity and Inclusion are a part of the mission of the Forming Worlds research group and the Kapteyn Astronomical Institute, as outlined in our group-internal [Code of Conduct](/code-of-conduct/) and the [Diversity and Inclusion Policy](https://www.rug.nl/about-ug/policy-and-strategy/diversity-and-inclusion/) of the University of Groningen. We embrace diversity and seek candidates who will create a climate that attracts curious students and researchers of all races, nationalities, and genders. We therefore invite people from underrepresented groups in particular to get in touch.
 
-### Employment Conditions
+<h2 class="prose-as-h3" id="employment-conditions">Employment Conditions</h2>
 
 PhD positions are usually paid according to the Collective Labour Agreement (CAO) for Dutch Universities. PhD students of institute-funded positions earn competitive salaries, and receive internationally outstanding benefits, being eligible for both social security and retirement benefits. All PhD positions that are advertised officially by the Kapteyn Institute are funded for four years.
 

@@ -24,7 +24,7 @@
   {{ end }}
 
   <div class="team-card-body">
-    <h3>{{ .name }}</h3>
+    {{ if eq (.headingTag | default "h2") "h3" }}<h3>{{ .name }}</h3>{{ else }}<h2>{{ .name }}</h2>{{ end }}
     {{ with .role }}<p class="role">{{ . }}</p>{{ end }}
     {{ with .topics }}<p class="topics">{{ . }}</p>{{ end }}
 

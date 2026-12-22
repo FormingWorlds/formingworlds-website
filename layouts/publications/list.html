@@ -24,7 +24,7 @@
 <!-- Mobile section nav -->
 <div class="md:hidden border-b border-ink-800">
   <div class="container-site" style="padding-top: 1.25rem; padding-bottom: 1.25rem;">
-    <h3 class="text-xs uppercase tracking-wider text-ink-400">Automated lists</h3>
+    <h2 class="text-xs uppercase tracking-wider text-ink-400">Automated lists</h2>
     <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem;">
       <a href="https://ui.adsabs.harvard.edu/public-libraries/L2e3RhUYQnqmpIyMpWUG3A" target="_blank" rel="noopener" class="btn-ghost btn-sm">ADS ↗</a>
       <a href="https://scixplorer.org/public-libraries/L2e3RhUYQnqmpIyMpWUG3A" target="_blank" rel="noopener" class="btn-ghost btn-sm">SciX ↗</a>
@@ -32,7 +32,7 @@
       <a href="https://scholar.google.com/citations?user=xNqLUtwAAAAJ&hl=en" target="_blank" rel="noopener" class="btn-ghost btn-sm">Google Scholar ↗</a>
     </div>
 
-    <h3 class="text-xs uppercase tracking-wider text-ink-400 mt-4">Publication types</h3>
+    <h2 class="text-xs uppercase tracking-wider text-ink-400 mt-4">Publication types</h2>
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
       {{ range $sections }}
       <a href="#{{ .anchor }}" class="btn-ghost btn-sm">{{ .title }}</a>
@@ -49,7 +49,7 @@
 
       <!-- Sidebar (desktop only) -->
       <aside class="hidden md:block sticky top-24 w-64 flex-shrink-0 self-start" style="margin-top: 5rem;">
-        <h3 class="text-xs uppercase tracking-wider text-ink-400 mb-3">Automated lists</h3>
+        <h2 class="text-xs uppercase tracking-wider text-ink-400 mb-3">Automated lists</h2>
         <div style="display: flex; flex-direction: column; gap: 0.4rem; align-items: stretch;">
           <a href="https://ui.adsabs.harvard.edu/public-libraries/L2e3RhUYQnqmpIyMpWUG3A" target="_blank" rel="noopener" class="btn-ghost btn-sm">ADS ↗</a>
           <a href="https://scixplorer.org/public-libraries/L2e3RhUYQnqmpIyMpWUG3A" target="_blank" rel="noopener" class="btn-ghost btn-sm">SciX ↗</a>
@@ -57,7 +57,7 @@
           <a href="https://scholar.google.com/citations?user=xNqLUtwAAAAJ&hl=en" target="_blank" rel="noopener" class="btn-ghost btn-sm">Google Scholar ↗</a>
         </div>
 
-        <h3 class="text-xs uppercase tracking-wider text-ink-400 mt-9 mb-3">Publication types</h3>
+        <h2 class="text-xs uppercase tracking-wider text-ink-400 mt-9 mb-3">Publication types</h2>
         <div style="display: flex; flex-direction: column; gap: 0.4rem; align-items: stretch;">
           {{ range $sections }}
           <a href="#{{ .anchor }}" class="btn-ghost btn-sm">{{ .title }}</a>

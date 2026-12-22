@@ -292,6 +292,7 @@ img:not([data-slide]):not(.loaded) { opacity: 0; }
 .team-card .team-card-body {
   @apply pt-3.5 text-left;
 }
+.team-card h2,
 .team-card h3 {
   @apply text-base text-ink-100 font-medium;
 }

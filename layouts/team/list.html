@@ -216,7 +216,7 @@
     <h2 class="section-heading mb-10" style="font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);">Previous members.</h2>
     <div class="alumni-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
       {{ range . }}
-      {{ partial "team-card-data.html" (merge . (dict "hideLinks" true)) }}
+      {{ partial "team-card-data.html" (merge . (dict "hideLinks" true "headingTag" "h3")) }}
       {{ end }}
     </div>
   </div>

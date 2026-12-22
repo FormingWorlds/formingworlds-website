@@ -106,7 +106,7 @@
           {{ $subpages := .Pages }}
           {{ with $subpages }}
           <div class="mt-7 pt-6 border-t border-ink-800">
-            <h3 class="text-xs uppercase tracking-wider text-ink-400 mb-3">More</h3>
+            <h2 class="text-xs uppercase tracking-wider text-ink-400 mb-3">More</h2>
             <ul class="space-y-1.5">
               {{ range . }}
               <li><a href="{{ .RelPermalink }}" class="text-sm text-signal-300 hover:text-signal-400">{{ .Title }}</a></li>
