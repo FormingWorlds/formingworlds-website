@@ -25,14 +25,17 @@
 <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 {{ $ogImage := "img/brand/og-default.jpg" }}
+{{ $rasterExts := slice ".jpg" ".jpeg" ".png" ".webp" ".gif" }}
 {{ with .Params.image }}
-  {{ if not (hasSuffix (lower .) ".avif") }}
-    {{ $ogImage = strings.TrimPrefix "/" . }}
+  {{ $cand := strings.TrimPrefix "/" . }}
+  {{ $ext := lower (path.Ext $cand) }}
+  {{ if in $rasterExts $ext }}
+    {{ $ogImage = $cand }}
   {{ end }}
 {{ end }}
 {{ $isAbsOg := or (hasPrefix $ogImage "http://") (hasPrefix $ogImage "https://") }}
 <meta property="og:image" content="{{ if $isAbsOg }}{{ $ogImage }}{{ else }}{{ $ogImage | absURL }}{{ end }}">
-{{ if and (not $isAbsOg) (fileExists (printf "static/%s" $ogImage)) }}
+{{ if and (not $isAbsOg) (fileExists (printf "static/%s" $ogImage)) (in $rasterExts (lower (path.Ext $ogImage))) }}
   {{ $ogCfg := imageConfig (printf "static/%s" $ogImage) }}
   <meta property="og:image:width" content="{{ $ogCfg.Width }}">
   <meta property="og:image:height" content="{{ $ogCfg.Height }}">
