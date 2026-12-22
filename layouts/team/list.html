@@ -79,7 +79,7 @@
 
     function syncTimer() {
       stopTimer();
-      if (inView && !document.hidden && target === null && failed.size < n) {
+      if (inView && !document.hidden && target === null && failed.size < n - 1) {
         timer = setTimeout(function() {
           timer = null;
           request(current + 1, 1);
@@ -190,7 +190,7 @@
       nearObs.observe(container);
 
       const viewObs = new IntersectionObserver(function(entries) {
-        inView = entries.some(function(e) { return e.isIntersecting; });
+        inView = entries[entries.length - 1].isIntersecting;
         syncTimer();
       }, { threshold: 0.1 });
       viewObs.observe(container);
