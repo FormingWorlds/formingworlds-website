@@ -269,7 +269,7 @@
       {{ $a = replaceRE `(?i)\s*\bet\s+al\.?$` "" $a }}
       {{ $a = trim $a " " }}
       {{ if $a }}
-        {{ if eq $a "TRAPPIST-1 JWST Community Initiative" }}
+        {{ if in (slice "TRAPPIST-1 JWST Community Initiative" "LIFE collaboration" "LIFE Collaboration") $a }}
           {{ $authors = $authors | append (dict "@type" "Organization" "name" $a) }}
         {{ else }}
           {{ $authors = $authors | append (dict "@type" "Person" "name" $a) }}
