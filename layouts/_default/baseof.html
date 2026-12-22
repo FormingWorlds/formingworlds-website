@@ -34,7 +34,7 @@
 })();
 </script>
 {{ with .Site.Params.cloudflareAnalytics }}
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+<script type="module" async src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
 {{ end }}
 </body>
 </html>
