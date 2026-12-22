@@ -64,6 +64,7 @@
 
     const failed = new Set();
     const bound = new Set();
+    const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     let current = 0;
     let target = null;
     let dir = 1;
@@ -79,7 +80,7 @@
 
     function syncTimer() {
       stopTimer();
-      if (inView && !document.hidden && target === null && failed.size < n - 1) {
+      if (inView && !document.hidden && !reducedMotion.matches && target === null && failed.size < n - 1) {
         timer = setTimeout(function() {
           timer = null;
           request(current + 1, 1);
@@ -178,6 +179,8 @@
     });
 
     document.addEventListener('visibilitychange', syncTimer);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncTimer);
+    else if (reducedMotion.addListener) reducedMotion.addListener(syncTimer);
 
     if ('IntersectionObserver' in window && container) {
       const nearObs = new IntersectionObserver(function(entries) {

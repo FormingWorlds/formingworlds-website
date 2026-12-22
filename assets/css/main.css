@@ -460,6 +460,13 @@ img:not([data-slide]):not(.loaded) { opacity: 0; }
 
 /* ─── Slideshow background ────────────────────────────────── */
 #group-slideshow { background-color: #000; }
+@media (prefers-reduced-motion: reduce) {
+  #slideshow .slide,
+  #slideshow .slide-dot,
+  #group-slideshow img[data-slide] {
+    transition: none !important;
+  }
+}
 
 /* ─── Publications: structured entries ───────────────────── */
 .pub-entry {

@@ -101,7 +101,15 @@
   function nextSlide() { goToSlide(current + 1); }
   function prevSlide() { goToSlide(current - 1); }
 
-  setInterval(nextSlide, 5000);
+  const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let slideTimer = null;
+  function syncSlideTimer() {
+    if (slideTimer !== null) { clearInterval(slideTimer); slideTimer = null; }
+    if (!reducedMotion.matches) slideTimer = setInterval(nextSlide, 5000);
+  }
+  syncSlideTimer();
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncSlideTimer);
+  else if (reducedMotion.addListener) reducedMotion.addListener(syncSlideTimer);
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'ArrowLeft') prevSlide();
