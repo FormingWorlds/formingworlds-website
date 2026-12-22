@@ -127,6 +127,25 @@
     </div>
   </div>
 </article>
+<script>
+  (function () {
+    function openHashDetails() {
+      var id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+      if (!id) return;
+      var target = document.getElementById(id);
+      if (!target) return;
+      var el = target;
+      while (el) {
+        if (el.tagName === 'DETAILS') el.open = true;
+        el = el.parentElement;
+      }
+      if (target.tagName === 'DETAILS') target.open = true;
+      target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openHashDetails);
+    openHashDetails();
+  })();
+</script>
 {{ $sameAs := slice }}
 {{ with .Params.github }}{{ $sameAs = $sameAs | append (printf "https://github.com/%s" .) }}{{ end }}
 {{ with .Params.linkedin }}{{ $sameAs = $sameAs | append (printf "https://linkedin.com/in/%s" .) }}{{ end }}

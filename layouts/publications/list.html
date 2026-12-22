@@ -69,16 +69,27 @@
 
       <!-- Content -->
       <div class="flex-1 min-w-0" id="pub-content">
+        <div id="pub-search-bar" class="pub-search" hidden>
+          <label for="pub-search-input" class="sr-only">Search publications</label>
+          <div class="pub-search-row">
+            <input id="pub-search-input" class="pub-search-input" type="search" placeholder="Search by title, author, year, or venue…" autocomplete="off" spellcheck="false">
+            <button id="pub-search-clear" class="pub-search-clear" type="button" hidden>Clear</button>
+          </div>
+          <p id="pub-search-count" class="pub-search-count" role="status" aria-live="polite"></p>
+        </div>
+        <p id="pub-search-empty" class="pub-search-empty" hidden>No publications match your search.</p>
         {{ page.Store.Set "openFirstLay" true }}
         {{ range $section := $sections }}
         {{ $entries := where $pubs "section" $section.key }}
         {{ if $entries }}
+        <section class="pub-section" data-section="{{ $section.key }}">
         <h2 id="{{ $section.anchor }}" style="font-size: 2rem; font-weight: 700; color: var(--color-ink-0); margin-top: 5rem; margin-bottom: 1.25rem;">{{ $section.title }}</h2>
 
         {{ if $section.subsections }}
           {{ range $sub := $section.subsections }}
           {{ $subEntries := where $entries "subsection" $sub.key }}
           {{ if $subEntries }}
+          <div class="pub-subsection" data-subsection="{{ $sub.key }}">
           <h3 id="{{ $sub.anchor }}" style="font-size: 1.25rem; font-weight: 600; color: var(--color-ink-100); margin-top: 2rem; margin-bottom: 0.75rem;">{{ $sub.title }}</h3>
           {{ if eq $sub.key "preprints" }}
             {{ range $subEntries }}{{ partial "publication-entry.html" (dict "entry" . "linkOrder" $linkOrder "extraOrder" $extraOrder "linkLabels" $linkLabels "sectionKey" $section.key) }}{{ end }}
@@ -91,6 +102,7 @@
               {{ partial "publication-entry.html" (dict "entry" . "linkOrder" $linkOrder "extraOrder" $extraOrder "linkLabels" $linkLabels "sectionKey" $section.key) }}
             {{ end }}
           {{ end }}
+          </div>
           {{ end }}
           {{ end }}
         {{ else }}
@@ -106,6 +118,7 @@
             {{ range $entries }}{{ partial "publication-entry.html" (dict "entry" . "linkOrder" $linkOrder "extraOrder" $extraOrder "linkLabels" $linkLabels "sectionKey" $section.key) }}{{ end }}
           {{ end }}
         {{ end }}
+        </section>
         {{ end }}
         {{ end }}
       </div>
@@ -115,7 +128,8 @@
 
 <script>
   (function () {
-    document.querySelectorAll('.pub-entry').forEach(function (entry) {
+    var entries = Array.prototype.slice.call(document.querySelectorAll('.pub-entry'));
+    entries.forEach(function (entry) {
       var toggles = entry.querySelectorAll('.pub-toggle');
       var panels  = entry.querySelectorAll('.pub-panel');
       toggles.forEach(function (btn) {
@@ -132,6 +146,105 @@
         });
       });
     });
+
+    function normalizeText(s) {
+      var sup = { '\u2070':'0','\u00b9':'1','\u00b2':'2','\u00b3':'3','\u2074':'4','\u2075':'5','\u2076':'6','\u2077':'7','\u2078':'8','\u2079':'9' };
+      return String(s || '')
+        .replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); })
+        .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]/g, function (c) { return sup[c] || c; })
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    var searchBar = document.getElementById('pub-search-bar');
+    var input = document.getElementById('pub-search-input');
+    var clearBtn = document.getElementById('pub-search-clear');
+    var countEl = document.getElementById('pub-search-count');
+    var emptyEl = document.getElementById('pub-search-empty');
+    if (!searchBar || !input || !clearBtn || !countEl || !emptyEl) return;
+
+    var index = entries.map(function (el) {
+      var title = el.querySelector('.pub-title');
+      var authors = el.querySelector('.pub-authors');
+      var venue = el.querySelector('.pub-venue');
+      var yr = el.getAttribute('data-year') || '';
+      var text = [
+        title ? title.textContent : '',
+        authors ? authors.textContent : '',
+        yr,
+        venue ? venue.textContent : ''
+      ].join(' ');
+      return { el: el, hay: normalizeText(text) };
+    });
+
+    var dividers = Array.prototype.slice.call(document.querySelectorAll('.pub-year-divider'));
+    var subsections = Array.prototype.slice.call(document.querySelectorAll('.pub-subsection'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.pub-section'));
+    var total = index.length;
+
+    function updateDividers() {
+      dividers.forEach(function (div) {
+        var visible = false;
+        var el = div.nextElementSibling;
+        while (el && !el.classList.contains('pub-year-divider')) {
+          if (el.classList.contains('pub-entry') && !el.hidden) { visible = true; break; }
+          el = el.nextElementSibling;
+        }
+        div.hidden = !visible;
+      });
+      subsections.forEach(function (sub) {
+        sub.hidden = !sub.querySelector('.pub-entry:not([hidden])');
+      });
+      sections.forEach(function (sec) {
+        sec.hidden = !sec.querySelector('.pub-entry:not([hidden])');
+      });
+    }
+
+    function applyFilter() {
+      var raw = input.value.trim();
+      var tokens = raw ? normalizeText(raw).split(/\s+/).filter(Boolean) : [];
+      var shown = 0;
+      index.forEach(function (item) {
+        var match = tokens.every(function (t) { return item.hay.indexOf(t) !== -1; });
+        item.el.hidden = !match;
+        if (match) shown++;
+      });
+      clearBtn.hidden = !raw;
+      emptyEl.hidden = shown > 0;
+      if (!tokens.length) {
+        countEl.textContent = total + ' publications';
+      } else {
+        countEl.textContent = shown + ' of ' + total + (shown === 1 ? ' match' : ' matches');
+      }
+      updateDividers();
+    }
+
+    function openHashTarget() {
+      var hash = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+      if (!hash) return;
+      var target = entries.find(function (el) { return el.getAttribute('data-slug') === hash; });
+      if (!target) return;
+      if (target.hidden) {
+        input.value = '';
+        applyFilter();
+      }
+      var layBtn = target.querySelector('.pub-toggle[data-target="lay"]');
+      var absBtn = target.querySelector('.pub-toggle[data-target="abstract"]');
+      var btn = layBtn || absBtn;
+      if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
+      target.scrollIntoView();
+    }
+
+    searchBar.hidden = false;
+    input.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', function () {
+      input.value = '';
+      applyFilter();
+      input.focus();
+    });
+    window.addEventListener('hashchange', openHashTarget);
+    applyFilter();
+    openHashTarget();
   })();
 </script>
 {{ $graph := slice }}

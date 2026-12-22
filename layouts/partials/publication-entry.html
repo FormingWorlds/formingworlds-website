@@ -3,7 +3,7 @@
 {{ $extraOrder := .extraOrder }}
 {{ $labels := .linkLabels }}
 {{ $sectionKey := default "" .sectionKey }}
-<article class="pub-entry" data-slug="{{ $e.slug }}">
+<article class="pub-entry" id="{{ $e.slug }}" data-slug="{{ $e.slug }}" data-year="{{ $e.year }}">
   <div class="pub-authors">{{ $e.authors_md | markdownify }}.</div>
   <div class="pub-title">{{ $e.title }}.</div>
   {{ with $e.venue_md }}<div class="pub-venue">{{ . | markdownify }}.</div>{{ end }}
