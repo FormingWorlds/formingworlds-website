@@ -27,7 +27,7 @@
           </div>
 
           <!-- Links -->
-          <div class="mt-7 flex flex-col gap-2.5 text-sm">
+          <div class="profile-sidebar-links mt-6 flex flex-col gap-1.5 text-sm">
             {{ with .Params.email }}
             <a href="mailto:{{ . }}" class="flex items-center gap-2 text-ink-300 hover:text-signal-300 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
@@ -105,7 +105,7 @@
           <!-- Sub-pages (e.g., presentations) -->
           {{ $subpages := .Pages }}
           {{ with $subpages }}
-          <div class="mt-7 pt-6 border-t border-ink-800">
+          <div class="profile-sidebar-links mt-6 pt-5 border-t border-ink-800">
             <h2 class="text-xs uppercase tracking-wider text-ink-400 mb-3">More</h2>
             <ul class="space-y-1.5">
               {{ range . }}
@@ -130,7 +130,10 @@
 <script>
   (function () {
     function openHashDetails() {
-      var id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+      var id = '';
+      if (window.location.hash) {
+        try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+      }
       if (!id) return;
       var target = document.getElementById(id);
       if (!target) return;
@@ -146,15 +149,13 @@
     openHashDetails();
   })();
 </script>
-{{ if .IsNode }}
+{{ if and .Params.role (not (hasSuffix .RelPermalink "/presentations/")) }}
 {{ $sameAs := slice }}
 {{ with .Params.github }}{{ $sameAs = $sameAs | append (printf "https://github.com/%s" .) }}{{ end }}
 {{ with .Params.linkedin }}{{ $sameAs = $sameAs | append (printf "https://linkedin.com/in/%s" .) }}{{ end }}
 {{ with .Params.bluesky }}{{ $sameAs = $sameAs | append (printf "https://bsky.app/profile/%s" .) }}{{ end }}
 {{ with .Params.orcid }}{{ $sameAs = $sameAs | append (printf "https://orcid.org/%s" .) }}{{ end }}
 {{ with .Params.google_scholar }}{{ $sameAs = $sameAs | append (printf "https://scholar.google.com/citations?user=%s" .) }}{{ end }}
-{{ with .Params.ads_url }}{{ $sameAs = $sameAs | append . }}{{ end }}
-{{ with .Params.scix_url }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ with .Params.website }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Title "url" .Permalink }}
 {{ with .Params.role }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end }}
