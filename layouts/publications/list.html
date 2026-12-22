@@ -134,4 +134,35 @@
     });
   })();
 </script>
+{{ $graph := slice }}
+{{ range $e := $pubs }}
+  {{ $isThesis := eq $e.section "theses" }}
+  {{ $item := dict "@type" (cond $isThesis "Thesis" "ScholarlyArticle") "name" $e.title }}
+  {{ with $e.authors_md }}
+    {{ $plain := replaceRE `\*\*` "" . }}
+    {{ $authors := slice }}
+    {{ range (split $plain ",") }}
+      {{ $a := trim . " " }}
+      {{ if $a }}{{ $authors = $authors | append (dict "@type" "Person" "name" $a) }}{{ end }}
+    {{ end }}
+    {{ if gt (len $authors) 0 }}{{ $item = merge $item (dict "author" $authors) }}{{ end }}
+  {{ end }}
+  {{ with $e.year }}{{ $item = merge $item (dict "datePublished" (string .)) }}{{ end }}
+  {{ with $e.venue_md }}
+    {{ $v := replaceRE `\*` "" . }}
+    {{ if $isThesis }}
+      {{ $item = merge $item (dict "inSupportOf" $v) }}
+    {{ else }}
+      {{ $item = merge $item (dict "isPartOf" (dict "@type" "Periodical" "name" $v)) }}
+    {{ end }}
+  {{ end }}
+  {{ $link := "" }}
+  {{ with $e.links.doi }}{{ $link = . }}{{ else }}{{ with $e.links.pdf }}{{ if in . "arxiv.org" }}{{ $link = . }}{{ end }}{{ end }}{{ end }}
+  {{ if and (not $link) $e.primary_url }}
+    {{ if or (in $e.primary_url "doi.org") (in $e.primary_url "arxiv.org") }}{{ $link = $e.primary_url }}{{ end }}
+  {{ end }}
+  {{ if $link }}{{ $item = merge $item (dict "url" $link) }}{{ end }}
+  {{ $graph = $graph | append $item }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
 {{ end }}
