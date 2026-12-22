@@ -30,13 +30,13 @@
 
   <!-- Left arrow -->
   <button onclick="prevSlide()" aria-label="Previous slide"
-          class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
+          class="hero-arrow absolute left-2 md:left-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
     ‹
   </button>
 
   <!-- Right arrow -->
   <button onclick="nextSlide()" aria-label="Next slide"
-          class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
+          class="hero-arrow absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
     ›
   </button>
 
@@ -47,8 +47,7 @@
   <div class="hero-dots">
     {{ range $i, $slide := .Site.Data.slides }}
     <button onclick="goToSlide({{ $i }})" aria-label="Go to slide {{ add $i 1 }}"
-            class="slide-dot transition-all duration-300 cursor-pointer"
-            style="height: 2px; width: {{ if eq $i 0 }}40px{{ else }}22px{{ end }}; background: {{ if eq $i 0 }}var(--color-magma-500){{ else }}rgba(255,255,255,.25){{ end }};"></button>
+            class="slide-dot{{ if eq $i 0 }} is-active{{ end }} transition-all duration-300 cursor-pointer"></button>
     {{ end }}
   </div>
 
@@ -80,8 +79,7 @@
 
   function updateDots() {
     dots.forEach((dot, i) => {
-      dot.style.width = (i === current) ? '40px' : '22px';
-      dot.style.background = (i === current) ? 'var(--color-magma-500)' : 'rgba(255,255,255,.25)';
+      dot.classList.toggle('is-active', i === current);
     });
   }
 
