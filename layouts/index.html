@@ -21,7 +21,7 @@
 
     <!-- Image credit -->
     {{ with $slide.credit }}
-    <div class="absolute bottom-6 right-6 z-20">
+    <div class="hero-credit">
       <p class="text-xs" style="color: rgba(255, 255, 255, 0.10);">{{ . }}</p>
     </div>
     {{ end }}
@@ -41,10 +41,10 @@
   </button>
 
   <!-- Open positions link -->
-  <a href="{{ "/join/positions-2027/" | relURL }}" class="btn-warm btn-sm absolute left-8 md:left-16 z-20" style="bottom: 4.5rem; max-width: calc(100% - 4rem); white-space: normal;">Open positions 2027: postdoc &amp; software engineer →</a>
+  <a href="{{ "/join/positions-2027/" | relURL }}" class="btn-warm btn-sm hero-cta">Open positions 2027: postdoc &amp; software engineer →</a>
 
   <!-- Slide indicator: progress bars (Field Station) -->
-  <div class="absolute bottom-8 left-8 md:left-16 z-20 flex items-center gap-2">
+  <div class="hero-dots">
     {{ range $i, $slide := .Site.Data.slides }}
     <button onclick="goToSlide({{ $i }})" aria-label="Go to slide {{ add $i 1 }}"
             class="slide-dot transition-all duration-300 cursor-pointer"
