@@ -35,21 +35,13 @@
 
     <div class="on-dark relative max-w-4xl mx-auto overflow-hidden" style="aspect-ratio: 16/9; background: #000;" id="group-slideshow">
       {{ range $i, $slide := .Site.Data.group_photos }}
-      {{ $small := replaceRE `\.webp$` `-1200.webp` .image }}
-      {{ $hasSmall := fileExists (printf "static%s" $small) }}
-      {{ $src := cond $hasSmall $small .image }}
-      {{ $srcset := "" }}
-      {{ if $hasSmall }}
-        {{ $cfg := imageConfig (printf "static%s" .image) }}
-        {{ $srcset = printf "%s 1200w, %s %dw" $small .image $cfg.Width }}
-      {{ end }}
       <img alt="{{ .caption }}" decoding="async"
-           {{ if eq $i 0 }}src="{{ $src }}"{{ if $srcset }} srcset="{{ $srcset }}" sizes="(max-width: 896px) 100vw, 896px"{{ end }} fetchpriority="high"{{ else }}data-src="{{ $src }}"{{ if $srcset }} data-srcset="{{ $srcset }}" sizes="(max-width: 896px) 100vw, 896px"{{ end }} fetchpriority="low"{{ end }}
+           {{ if eq $i 0 }}src="{{ .image }}" fetchpriority="high"{{ else }}data-src="{{ .image }}" fetchpriority="low" aria-hidden="true"{{ end }}
            class="absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 {{ if eq $i 0 }}opacity-100{{ else }}opacity-0{{ end }}"
            data-slide="{{ $i }}">
       {{ end }}
-      <button id="slide-prev" aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8249;</button>
-      <button id="slide-next" aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8250;</button>
+      <button id="slide-prev" hidden aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8249;</button>
+      <button id="slide-next" hidden aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8250;</button>
     </div>
     <p class="text-ink-400 text-sm mt-4 italic text-center max-w-4xl mx-auto" id="group-caption">
       {{ with index .Site.Data.group_photos 0 }}{{ .caption }}{{ end }}
@@ -61,18 +53,104 @@
     const container = document.getElementById('group-slideshow');
     const slides = document.querySelectorAll('#group-slideshow img[data-slide]');
     const caption = document.getElementById('group-caption');
+    const prevBtn = document.getElementById('slide-prev');
+    const nextBtn = document.getElementById('slide-next');
     const captions = [{{ range .Site.Data.group_photos }}"{{ .caption }}",{{ end }}];
-    let current = 0;
-    let pendingToken = 0;
-    let timer = null;
-    if (slides.length < 2) return;
+    const n = slides.length;
+    if (n < 2) return;
 
-    function loadSlide(index) {
-      const img = slides[(index + slides.length) % slides.length];
-      if (img.dataset.srcset) {
-        img.srcset = img.dataset.srcset;
-        delete img.dataset.srcset;
+    prevBtn.hidden = false;
+    nextBtn.hidden = false;
+
+    const failed = new Set();
+    const bound = new Set();
+    let current = 0;
+    let target = null;
+    let dir = 1;
+    let tries = 0;
+    let inView = false;
+    let timer = null;
+
+    function norm(i) { return ((i % n) + n) % n; }
+
+    function stopTimer() {
+      if (timer !== null) { clearTimeout(timer); timer = null; }
+    }
+
+    function syncTimer() {
+      stopTimer();
+      if (inView && !document.hidden && target === null && failed.size < n) {
+        timer = setTimeout(function() {
+          timer = null;
+          request(current + 1, 1);
+        }, 5000);
       }
+    }
+
+    function isGood(img) { return img.complete && img.naturalWidth > 0; }
+
+    function reveal(idx) {
+      if (idx !== current) {
+        slides[current].classList.replace('opacity-100', 'opacity-0');
+        slides[current].setAttribute('aria-hidden', 'true');
+        current = idx;
+        slides[current].classList.replace('opacity-0', 'opacity-100');
+        slides[current].removeAttribute('aria-hidden');
+        caption.textContent = captions[current];
+      }
+      target = null;
+      tries = 0;
+      loadSlide(current + 1);
+      loadSlide(current - 1);
+      syncTimer();
+    }
+
+    function skipFailed(startIdx) {
+      let idx = norm(startIdx);
+      while (tries < n && failed.has(idx)) {
+        tries++;
+        idx = norm(idx + dir);
+      }
+      if (tries >= n) {
+        target = null;
+        stopTimer();
+        return;
+      }
+      target = idx;
+      const img = loadSlide(idx);
+      if (isGood(img)) reveal(idx);
+    }
+
+    function onLoad(idx) {
+      if (isGood(slides[idx])) {
+        if (idx === target) reveal(idx);
+      } else {
+        onError(idx);
+      }
+    }
+
+    function onError(idx) {
+      if (failed.has(idx)) return;
+      failed.add(idx);
+      if (idx === target || (target === null && idx === current)) {
+        if (target === null) { dir = 1; tries = 1; }
+        else { tries++; }
+        skipFailed(idx + dir);
+      }
+    }
+
+    function bindSlide(idx) {
+      if (bound.has(idx)) return;
+      bound.add(idx);
+      const img = slides[idx];
+      img.addEventListener('load', function() { onLoad(idx); });
+      img.addEventListener('error', function() { onError(idx); });
+    }
+
+    function loadSlide(i) {
+      const idx = norm(i);
+      const img = slides[idx];
+      bindSlide(idx);
       if (img.dataset.src) {
         img.src = img.dataset.src;
         delete img.dataset.src;
@@ -80,62 +158,48 @@
       return img;
     }
 
-    function preloadNeighbors(index) {
-      loadSlide(index + 1);
-      loadSlide(index - 1);
+    function request(next, stepDir) {
+      stopTimer();
+      dir = stepDir;
+      tries = 0;
+      skipFailed(next);
     }
 
-    function reveal(nextIdx) {
-      slides[current].classList.replace('opacity-100', 'opacity-0');
-      current = nextIdx;
-      slides[current].classList.replace('opacity-0', 'opacity-100');
-      caption.textContent = captions[current];
-      preloadNeighbors(current);
-      resetTimer();
-    }
+    bindSlide(0);
+    if (slides[0].complete && slides[0].naturalWidth === 0) onError(0);
 
-    function goTo(next) {
-      const nextIdx = (next + slides.length) % slides.length;
-      if (nextIdx === current) return;
-      const img = loadSlide(nextIdx);
-      const token = ++pendingToken;
-      if (img.complete && img.naturalWidth > 0) {
-        reveal(nextIdx);
-        return;
-      }
-      const onReady = function() {
-        img.removeEventListener('load', onReady);
-        img.removeEventListener('error', onReady);
-        if (token === pendingToken) reveal(nextIdx);
-      };
-      img.addEventListener('load', onReady);
-      img.addEventListener('error', onReady);
-    }
+    prevBtn.addEventListener('click', function() {
+      const base = target !== null ? target : current;
+      request(base - 1, -1);
+    });
+    nextBtn.addEventListener('click', function() {
+      const base = target !== null ? target : current;
+      request(base + 1, 1);
+    });
 
-    function resetTimer() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(function() { goTo(current + 1); }, 5000);
-    }
-
-    function activate() {
-      preloadNeighbors(current);
-      if (!timer) resetTimer();
-    }
+    document.addEventListener('visibilitychange', syncTimer);
 
     if ('IntersectionObserver' in window && container) {
-      const observer = new IntersectionObserver(function(entries) {
+      const nearObs = new IntersectionObserver(function(entries) {
         if (entries.some(function(e) { return e.isIntersecting; })) {
-          activate();
-          observer.disconnect();
+          loadSlide(current + 1);
+          loadSlide(current - 1);
+          nearObs.disconnect();
         }
       }, { rootMargin: '200px 0px' });
-      observer.observe(container);
-    } else {
-      activate();
-    }
+      nearObs.observe(container);
 
-    document.getElementById('slide-prev').addEventListener('click', function() { goTo(current - 1); });
-    document.getElementById('slide-next').addEventListener('click', function() { goTo(current + 1); });
+      const viewObs = new IntersectionObserver(function(entries) {
+        inView = entries.some(function(e) { return e.isIntersecting; });
+        syncTimer();
+      }, { threshold: 0.1 });
+      viewObs.observe(container);
+    } else {
+      loadSlide(current + 1);
+      loadSlide(current - 1);
+      inView = true;
+      syncTimer();
+    }
   })();
   </script>
 </section>
