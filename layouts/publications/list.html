@@ -261,6 +261,11 @@
       input.focus();
     });
     window.addEventListener('hashchange', openHashTarget);
+    // A link to the current hash fires no hashchange event.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === window.location.hash) openHashTarget();
+    });
     applyFilter();
     openHashTarget();
   })();
