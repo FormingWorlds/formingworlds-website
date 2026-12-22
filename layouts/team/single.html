@@ -155,7 +155,6 @@
 {{ with .Params.google_scholar }}{{ $sameAs = $sameAs | append (printf "https://scholar.google.com/citations?user=%s" .) }}{{ end }}
 {{ with .Params.ads_url }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ with .Params.scix_url }}{{ $sameAs = $sameAs | append . }}{{ end }}
-{{ with .Params.arxiv_url }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ with .Params.website }}{{ $sameAs = $sameAs | append . }}{{ end }}
 {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" .Title "url" .Permalink }}
 {{ with .Params.role }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end }}
