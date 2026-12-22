@@ -2,8 +2,7 @@
 {{ $id := .Get "id" }}
 {{ $level := .Get "level" | default "3" }}
 {{ $inner := .Inner | .Page.RenderString }}
-{{ $count := len (findRE `<li[\s>]` $inner) }}
 <details class="profile-details" id="{{ $id }}">
-  <summary>{{ if eq $level "4" }}<h4>{{ else }}<h3>{{ end }}{{ $title }}{{ if gt $count 0 }} <span class="profile-details-count">({{ $count }})</span>{{ end }}{{ if eq $level "4" }}</h4>{{ else }}</h3>{{ end }}</summary>
+  <summary>{{ if eq $level "4" }}<h4>{{ else }}<h3>{{ end }}{{ $title }}{{ if eq $level "4" }}</h4>{{ else }}</h3>{{ end }}</summary>
   {{ $inner | safeHTML }}
 </details>
