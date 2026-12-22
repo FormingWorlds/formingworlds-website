@@ -35,8 +35,16 @@
 
     <div class="on-dark relative max-w-4xl mx-auto overflow-hidden" style="aspect-ratio: 16/9; background: #000;" id="group-slideshow">
       {{ range $i, $slide := .Site.Data.group_photos }}
-      <img src="{{ .image }}" alt="{{ .caption }}" decoding="async"
-           {{ if eq $i 0 }}fetchpriority="high"{{ else }}loading="lazy" fetchpriority="low"{{ end }}
+      {{ $small := replaceRE `\.webp$` `-1200.webp` .image }}
+      {{ $hasSmall := fileExists (printf "static%s" $small) }}
+      {{ $src := cond $hasSmall $small .image }}
+      {{ $srcset := "" }}
+      {{ if $hasSmall }}
+        {{ $cfg := imageConfig (printf "static%s" .image) }}
+        {{ $srcset = printf "%s 1200w, %s %dw" $small .image $cfg.Width }}
+      {{ end }}
+      <img alt="{{ .caption }}" decoding="async"
+           {{ if eq $i 0 }}src="{{ $src }}"{{ if $srcset }} srcset="{{ $srcset }}" sizes="(max-width: 896px) 100vw, 896px"{{ end }} fetchpriority="high"{{ else }}data-src="{{ $src }}"{{ if $srcset }} data-srcset="{{ $srcset }}" sizes="(max-width: 896px) 100vw, 896px"{{ end }} fetchpriority="low"{{ end }}
            class="absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 {{ if eq $i 0 }}opacity-100{{ else }}opacity-0{{ end }}"
            data-slide="{{ $i }}">
       {{ end }}
@@ -50,21 +58,81 @@
 
   <script>
   (function() {
+    const container = document.getElementById('group-slideshow');
     const slides = document.querySelectorAll('#group-slideshow img[data-slide]');
     const caption = document.getElementById('group-caption');
     const captions = [{{ range .Site.Data.group_photos }}"{{ .caption }}",{{ end }}];
     let current = 0;
+    let pendingToken = 0;
+    let timer = null;
     if (slides.length < 2) return;
 
-    function goTo(next) {
+    function loadSlide(index) {
+      const img = slides[(index + slides.length) % slides.length];
+      if (img.dataset.srcset) {
+        img.srcset = img.dataset.srcset;
+        delete img.dataset.srcset;
+      }
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      return img;
+    }
+
+    function preloadNeighbors(index) {
+      loadSlide(index + 1);
+      loadSlide(index - 1);
+    }
+
+    function reveal(nextIdx) {
       slides[current].classList.replace('opacity-100', 'opacity-0');
-      current = (next + slides.length) % slides.length;
+      current = nextIdx;
       slides[current].classList.replace('opacity-0', 'opacity-100');
       caption.textContent = captions[current];
+      preloadNeighbors(current);
       resetTimer();
     }
-    let timer = setInterval(function() { goTo(current + 1); }, 5000);
-    function resetTimer() { clearInterval(timer); timer = setInterval(function() { goTo(current + 1); }, 5000); }
+
+    function goTo(next) {
+      const nextIdx = (next + slides.length) % slides.length;
+      if (nextIdx === current) return;
+      const img = loadSlide(nextIdx);
+      const token = ++pendingToken;
+      if (img.complete && img.naturalWidth > 0) {
+        reveal(nextIdx);
+        return;
+      }
+      const onReady = function() {
+        img.removeEventListener('load', onReady);
+        img.removeEventListener('error', onReady);
+        if (token === pendingToken) reveal(nextIdx);
+      };
+      img.addEventListener('load', onReady);
+      img.addEventListener('error', onReady);
+    }
+
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function() { goTo(current + 1); }, 5000);
+    }
+
+    function activate() {
+      preloadNeighbors(current);
+      if (!timer) resetTimer();
+    }
+
+    if ('IntersectionObserver' in window && container) {
+      const observer = new IntersectionObserver(function(entries) {
+        if (entries.some(function(e) { return e.isIntersecting; })) {
+          activate();
+          observer.disconnect();
+        }
+      }, { rootMargin: '200px 0px' });
+      observer.observe(container);
+    } else {
+      activate();
+    }
 
     document.getElementById('slide-prev').addEventListener('click', function() { goTo(current - 1); });
     document.getElementById('slide-next').addEventListener('click', function() { goTo(current + 1); });
