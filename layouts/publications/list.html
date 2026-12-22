@@ -152,6 +152,8 @@
       return String(s || '')
         .replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); })
         .replace(/[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]/g, function (c) { return sup[c] || c; })
+        .replace(/[\u2018\u2019']/g, "'")
+        .replace(/[-\u2010\u2011\u2013]/g, '-')
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase();
     }
@@ -174,7 +176,7 @@
         yr,
         venue ? venue.textContent : ''
       ].join(' ');
-      return { el: el, hay: normalizeText(text) };
+      return { el: el, year: yr, hay: normalizeText(text) };
     });
 
     var dividers = Array.prototype.slice.call(document.querySelectorAll('.pub-year-divider'));
@@ -205,7 +207,10 @@
       var tokens = raw ? normalizeText(raw).split(/\s+/).filter(Boolean) : [];
       var shown = 0;
       index.forEach(function (item) {
-        var match = tokens.every(function (t) { return item.hay.indexOf(t) !== -1; });
+        var match = tokens.every(function (t) {
+          if (/^(19|20)\d{2}$/.test(t)) return item.year === t;
+          return item.hay.indexOf(t) !== -1;
+        });
         item.el.hidden = !match;
         if (match) shown++;
       });
@@ -220,19 +225,32 @@
     }
 
     function openHashTarget() {
-      var hash = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+      var hash = '';
+      if (window.location.hash) {
+        try { hash = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { return; }
+      }
       if (!hash) return;
       var target = entries.find(function (el) { return el.getAttribute('data-slug') === hash; });
-      if (!target) return;
-      if (target.hidden) {
+      if (target) {
+        if (target.hidden) {
+          input.value = '';
+          applyFilter();
+        }
+        var layBtn = target.querySelector('.pub-toggle[data-target="lay"]');
+        var absBtn = target.querySelector('.pub-toggle[data-target="abstract"]');
+        var btn = layBtn || absBtn;
+        if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
+        target.scrollIntoView();
+        return;
+      }
+      var el = document.getElementById(hash);
+      if (!el) return;
+      var hiddenAncestor = el.closest ? el.closest('[hidden]') : null;
+      if (el.hidden || hiddenAncestor) {
         input.value = '';
         applyFilter();
       }
-      var layBtn = target.querySelector('.pub-toggle[data-target="lay"]');
-      var absBtn = target.querySelector('.pub-toggle[data-target="abstract"]');
-      var btn = layBtn || absBtn;
-      if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
-      target.scrollIntoView();
+      el.scrollIntoView();
     }
 
     searchBar.hidden = false;
@@ -256,6 +274,7 @@
     {{ $inclAuthors := slice }}
     {{ range (findRE `\(incl\.\s*[^)]+\)` $plain) }}
       {{ $inner := replaceRE `^\(incl\.\s*|\)$` "" . }}
+      {{ $inner = replaceRE `\s*&\s*` ", " $inner }}
       {{ range (split $inner ",") }}
         {{ $ia := trim . " " }}
         {{ if $ia }}{{ $inclAuthors = $inclAuthors | append $ia }}{{ end }}
@@ -283,14 +302,7 @@
   {{ end }}
   {{ with $e.year }}{{ $item = merge $item (dict "datePublished" (string .)) }}{{ end }}
   {{ with $e.venue_md }}
-    {{ if $isThesis }}
-      {{ $deg := "" }}
-      {{ if hasPrefix . "B.Sc." }}{{ $deg = "B.Sc." }}
-      {{ else if hasPrefix . "M.Sc." }}{{ $deg = "M.Sc." }}
-      {{ else if or (hasPrefix . "DPhil") (hasPrefix . "Dr.sc.") }}{{ $deg = "PhD" }}
-      {{ end }}
-      {{ if $deg }}{{ $item = merge $item (dict "inSupportOf" $deg) }}{{ end }}
-    {{ else }}
+    {{ if not $isThesis }}
       {{ $v := . }}
       {{ if strings.HasPrefix $v "*" }}
         {{ $v = replaceRE `^\*([^*]+)\*.*$` "$1" $v }}
@@ -299,12 +311,14 @@
       {{ end }}
       {{ $v = trim $v " " }}
       {{ if and $v (ne $v "null") }}
-        {{ $item = merge $item (dict "isPartOf" (dict "@type" "Periodical" "name" $v)) }}
+        {{ $item = merge $item (dict "isPartOf" (dict "@type" "CreativeWork" "name" $v)) }}
       {{ end }}
     {{ end }}
   {{ end }}
   {{ $link := "" }}
-  {{ with $e.links.doi }}{{ $link = . }}{{ else }}{{ with $e.links.pdf }}{{ if in . "arxiv.org" }}{{ $link = . }}{{ end }}{{ end }}{{ end }}
+  {{ with $e.links }}
+    {{ with .doi }}{{ $link = . }}{{ else }}{{ with .pdf }}{{ if in . "arxiv.org" }}{{ $link = . }}{{ end }}{{ end }}{{ end }}
+  {{ end }}
   {{ if and (not $link) $e.primary_url }}
     {{ if or (in $e.primary_url "doi.org") (in $e.primary_url "arxiv.org") }}{{ $link = $e.primary_url }}{{ end }}
   {{ end }}
