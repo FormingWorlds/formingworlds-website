@@ -10,6 +10,7 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   googleAnalytics = 'G-SZP8X4X04B'
+  cloudflareAnalytics = '824ea4e741864966a2e15dfd31d2a3e9'
   description = 'The Forming Worlds team investigates the evolution of terrestrial worlds to understand how the origins of planets and life are interconnected.'
   institution = 'Kapteyn Astronomical Institute, University of Groningen'
   email = 'tim.lichtenberg@rug.nl'

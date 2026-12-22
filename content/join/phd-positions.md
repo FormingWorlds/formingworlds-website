@@ -15,10 +15,8 @@ Do you want to join the Forming Worlds Lab? When specific positions are availabl
 In some cases, international institutions or grant agencies, the University of Groningen, or ministries of education and research of specific countries support PhD projects. For example, the following websites can help in finding scholarship opportunities that may apply to you:
 
 - [https://www.rug.nl/education/scholarships/findscholarships](https://www.rug.nl/education/scholarships/findscholarships)
-- [https://www.rug.nl/education/phd-programmes/phd-scholarship-programme/](https://www.rug.nl/education/phd-programmes/phd-scholarship-programme/)
 - [https://www.rug.nl/about-ug/profile/internationalization/global-focus/latin-america/phds-in-the-university-of-groningen/scholarship-phd](https://www.rug.nl/about-ug/profile/internationalization/global-focus/latin-america/phds-in-the-university-of-groningen/scholarship-phd)
 - [https://www.phdportal.com/search/scholarships/phd/netherlands](https://www.phdportal.com/search/scholarships/phd/netherlands)
-- [https://www.rug.nl/education/scholarships/lpdp-dikti-overseas-scholarship?lang=en](https://www.rug.nl/education/scholarships/lpdp-dikti-overseas-scholarship?lang=en)
 
 If you found a potential opportunity for funding, and are interested in applying to such an opening for a PhD in our group, please get in touch.
 

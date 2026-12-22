@@ -1,8 +1,8 @@
 <footer class="footer">
   <div class="container-site">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
       <!-- Brand -->
-      <div class="md:col-span-5">
+      <div class="md:col-span-4 min-w-0">
         {{ with resources.Get "img/brand/logo-white.svg" }}
         {{ $svg := .Content | replaceRE `<svg ([^>]*)width="[^"]*"` `<svg $1width="100%"` | replaceRE `height="[^"]*"` `height="100%"` | replaceRE `fill="#fff"` `fill="currentColor"` | replaceRE ` id="` ` id="ft-` | replaceRE `href="#` `href="#ft-` | replaceRE `url\(#` `url(#ft-` }}
         <div class="text-ink-0" style="height: 47px; width: auto;" role="img" aria-label="Forming Worlds Lab">{{ $svg | safeHTML }}</div>
@@ -36,11 +36,11 @@
       </nav>
 
       <!-- Connect -->
-      <nav class="md:col-span-3" aria-label="Connect">
+      <nav class="md:col-span-4 min-w-0" aria-label="Connect">
         <h2 class="text-ink-300 text-xs uppercase tracking-wider mb-4">Connect</h2>
         {{ partial "social-icons.html" . }}
         <ul class="space-y-2 text-sm mt-4">
-          <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+          <li><a href="mailto:{{ .Site.Params.email }}" style="overflow-wrap: anywhere;">{{ .Site.Params.email }}</a></li>
         </ul>
       </nav>
     </div>

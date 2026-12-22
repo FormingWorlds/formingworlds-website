@@ -35,13 +35,13 @@
 
     <div class="on-dark relative max-w-4xl mx-auto overflow-hidden" style="aspect-ratio: 16/9; background: #000;" id="group-slideshow">
       {{ range $i, $slide := .Site.Data.group_photos }}
-      <img src="{{ .image }}" alt="{{ .caption }}" decoding="async"
-           {{ if eq $i 0 }}fetchpriority="high"{{ else }}loading="lazy" fetchpriority="low"{{ end }}
+      <img alt="{{ .caption }}" decoding="async"
+           {{ if eq $i 0 }}src="{{ .image }}" fetchpriority="high"{{ else }}data-src="{{ .image }}" fetchpriority="low" aria-hidden="true"{{ end }}
            class="absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 {{ if eq $i 0 }}opacity-100{{ else }}opacity-0{{ end }}"
            data-slide="{{ $i }}">
       {{ end }}
-      <button id="slide-prev" aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8249;</button>
-      <button id="slide-next" aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8250;</button>
+      <button id="slide-prev" hidden aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8249;</button>
+      <button id="slide-next" hidden aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);z-index:50;width:44px;height:44px;background:rgba(0,0,0,0.5);color:white;font-size:24px;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">&#8250;</button>
     </div>
     <p class="text-ink-400 text-sm mt-4 italic text-center max-w-4xl mx-auto" id="group-caption">
       {{ with index .Site.Data.group_photos 0 }}{{ .caption }}{{ end }}
@@ -50,24 +50,156 @@
 
   <script>
   (function() {
+    const container = document.getElementById('group-slideshow');
     const slides = document.querySelectorAll('#group-slideshow img[data-slide]');
     const caption = document.getElementById('group-caption');
+    const prevBtn = document.getElementById('slide-prev');
+    const nextBtn = document.getElementById('slide-next');
     const captions = [{{ range .Site.Data.group_photos }}"{{ .caption }}",{{ end }}];
+    const n = slides.length;
+    if (n < 2) return;
+
+    prevBtn.hidden = false;
+    nextBtn.hidden = false;
+
+    const failed = new Set();
+    const bound = new Set();
     let current = 0;
-    if (slides.length < 2) return;
+    let target = null;
+    let dir = 1;
+    let tries = 0;
+    let inView = false;
+    let timer = null;
 
-    function goTo(next) {
-      slides[current].classList.replace('opacity-100', 'opacity-0');
-      current = (next + slides.length) % slides.length;
-      slides[current].classList.replace('opacity-0', 'opacity-100');
-      caption.textContent = captions[current];
-      resetTimer();
+    function norm(i) { return ((i % n) + n) % n; }
+
+    function stopTimer() {
+      if (timer !== null) { clearTimeout(timer); timer = null; }
     }
-    let timer = setInterval(function() { goTo(current + 1); }, 5000);
-    function resetTimer() { clearInterval(timer); timer = setInterval(function() { goTo(current + 1); }, 5000); }
 
-    document.getElementById('slide-prev').addEventListener('click', function() { goTo(current - 1); });
-    document.getElementById('slide-next').addEventListener('click', function() { goTo(current + 1); });
+    function syncTimer() {
+      stopTimer();
+      if (inView && !document.hidden && target === null && failed.size < n - 1) {
+        timer = setTimeout(function() {
+          timer = null;
+          request(current + 1, 1);
+        }, 5000);
+      }
+    }
+
+    function isGood(img) { return img.complete && img.naturalWidth > 0; }
+
+    function reveal(idx) {
+      if (idx !== current) {
+        slides[current].classList.replace('opacity-100', 'opacity-0');
+        slides[current].setAttribute('aria-hidden', 'true');
+        current = idx;
+        slides[current].classList.replace('opacity-0', 'opacity-100');
+        slides[current].removeAttribute('aria-hidden');
+        caption.textContent = captions[current];
+      }
+      target = null;
+      tries = 0;
+      loadSlide(current + 1);
+      loadSlide(current - 1);
+      syncTimer();
+    }
+
+    function skipFailed(startIdx) {
+      let idx = norm(startIdx);
+      while (tries < n && failed.has(idx)) {
+        tries++;
+        idx = norm(idx + dir);
+      }
+      if (tries >= n) {
+        target = null;
+        stopTimer();
+        return;
+      }
+      target = idx;
+      const img = loadSlide(idx);
+      if (isGood(img)) reveal(idx);
+    }
+
+    function onLoad(idx) {
+      if (isGood(slides[idx])) {
+        if (idx === target) reveal(idx);
+      } else {
+        onError(idx);
+      }
+    }
+
+    function onError(idx) {
+      if (failed.has(idx)) return;
+      failed.add(idx);
+      if (idx === target || (target === null && idx === current)) {
+        if (target === null) { dir = 1; tries = 1; }
+        else { tries++; }
+        skipFailed(idx + dir);
+      }
+    }
+
+    function bindSlide(idx) {
+      if (bound.has(idx)) return;
+      bound.add(idx);
+      const img = slides[idx];
+      img.addEventListener('load', function() { onLoad(idx); });
+      img.addEventListener('error', function() { onError(idx); });
+    }
+
+    function loadSlide(i) {
+      const idx = norm(i);
+      const img = slides[idx];
+      bindSlide(idx);
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+      return img;
+    }
+
+    function request(next, stepDir) {
+      stopTimer();
+      dir = stepDir;
+      tries = 0;
+      skipFailed(next);
+    }
+
+    bindSlide(0);
+    if (slides[0].complete && slides[0].naturalWidth === 0) onError(0);
+
+    prevBtn.addEventListener('click', function() {
+      const base = target !== null ? target : current;
+      request(base - 1, -1);
+    });
+    nextBtn.addEventListener('click', function() {
+      const base = target !== null ? target : current;
+      request(base + 1, 1);
+    });
+
+    document.addEventListener('visibilitychange', syncTimer);
+
+    if ('IntersectionObserver' in window && container) {
+      const nearObs = new IntersectionObserver(function(entries) {
+        if (entries.some(function(e) { return e.isIntersecting; })) {
+          loadSlide(current + 1);
+          loadSlide(current - 1);
+          nearObs.disconnect();
+        }
+      }, { rootMargin: '200px 0px' });
+      nearObs.observe(container);
+
+      const viewObs = new IntersectionObserver(function(entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+        syncTimer();
+      }, { threshold: 0.1 });
+      viewObs.observe(container);
+    } else {
+      loadSlide(current + 1);
+      loadSlide(current - 1);
+      inView = true;
+      syncTimer();
+    }
   })();
   </script>
 </section>

@@ -384,7 +384,7 @@ img:not([data-slide]):not(.loaded) { opacity: 0; }
 .prose-content p     { @apply mb-4; }
 .prose-content ul    { @apply list-disc pl-6 mb-4 space-y-1; }
 .prose-content ol    { @apply list-decimal pl-6 mb-4 space-y-1; }
-.prose-content a     { color: var(--color-signal-300); border-bottom: 1px solid color-mix(in oklch, currentColor, transparent 60%); }
+.prose-content a     { color: var(--color-signal-300); border-bottom: 1px solid color-mix(in oklch, currentColor, transparent 60%); overflow-wrap: anywhere; }
 .prose-content a:hover { border-bottom-color: currentColor; }
 .prose-content .apply-buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 1.75rem; }
 .prose-content .apply-buttons a.btn-primary { background-color: #005B87; color: #fff; font-weight: 600; border-bottom: 0; white-space: normal; }
