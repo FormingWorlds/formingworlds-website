@@ -253,20 +253,54 @@
   {{ $item := dict "@type" (cond $isThesis "Thesis" "ScholarlyArticle") "name" $e.title }}
   {{ with $e.authors_md }}
     {{ $plain := replaceRE `\*\*` "" . }}
+    {{ $inclAuthors := slice }}
+    {{ range (findRE `\(incl\.\s*[^)]+\)` $plain) }}
+      {{ $inner := replaceRE `^\(incl\.\s*|\)$` "" . }}
+      {{ range (split $inner ",") }}
+        {{ $ia := trim . " " }}
+        {{ if $ia }}{{ $inclAuthors = $inclAuthors | append $ia }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ $main := replaceRE `\s*\(incl\.\s*[^)]+\)` "" $plain }}
+    {{ $main = replaceRE `\s*&\s*` ", " $main }}
     {{ $authors := slice }}
-    {{ range (split $plain ",") }}
+    {{ range (split $main ",") }}
       {{ $a := trim . " " }}
-      {{ if $a }}{{ $authors = $authors | append (dict "@type" "Person" "name" $a) }}{{ end }}
+      {{ $a = replaceRE `(?i)\s*\bet\s+al\.?$` "" $a }}
+      {{ $a = trim $a " " }}
+      {{ if $a }}
+        {{ if eq $a "TRAPPIST-1 JWST Community Initiative" }}
+          {{ $authors = $authors | append (dict "@type" "Organization" "name" $a) }}
+        {{ else }}
+          {{ $authors = $authors | append (dict "@type" "Person" "name" $a) }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ range $ia := $inclAuthors }}
+      {{ $authors = $authors | append (dict "@type" "Person" "name" $ia) }}
     {{ end }}
     {{ if gt (len $authors) 0 }}{{ $item = merge $item (dict "author" $authors) }}{{ end }}
   {{ end }}
   {{ with $e.year }}{{ $item = merge $item (dict "datePublished" (string .)) }}{{ end }}
   {{ with $e.venue_md }}
-    {{ $v := replaceRE `\*` "" . }}
     {{ if $isThesis }}
-      {{ $item = merge $item (dict "inSupportOf" $v) }}
+      {{ $deg := "" }}
+      {{ if hasPrefix . "B.Sc." }}{{ $deg = "B.Sc." }}
+      {{ else if hasPrefix . "M.Sc." }}{{ $deg = "M.Sc." }}
+      {{ else if or (hasPrefix . "DPhil") (hasPrefix . "Dr.sc.") }}{{ $deg = "PhD" }}
+      {{ end }}
+      {{ if $deg }}{{ $item = merge $item (dict "inSupportOf" $deg) }}{{ end }}
     {{ else }}
-      {{ $item = merge $item (dict "isPartOf" (dict "@type" "Periodical" "name" $v)) }}
+      {{ $v := . }}
+      {{ if strings.HasPrefix $v "*" }}
+        {{ $v = replaceRE `^\*([^*]+)\*.*$` "$1" $v }}
+      {{ else }}
+        {{ $v = replaceRE `\s*\(\d{4}\)$` "" $v }}
+      {{ end }}
+      {{ $v = trim $v " " }}
+      {{ if and $v (ne $v "null") }}
+        {{ $item = merge $item (dict "isPartOf" (dict "@type" "Periodical" "name" $v)) }}
+      {{ end }}
     {{ end }}
   {{ end }}
   {{ $link := "" }}
