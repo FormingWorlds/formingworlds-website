@@ -32,7 +32,7 @@ Tenure track Assistant Professor · [Branco Weiss Foundation](https://brancoweis
 10/2022 –
 
 **[Atmospheric, Oceanic and Planetary Physics, University of Oxford](https://www.physics.ox.ac.uk/research/subdepartment/atmospheric-oceanic-and-planetary-physics)**\
-[Simons Collaboration on the Origins of Life](https://www.simonsfoundation.org/life-sciences/origins-of-life/simons-collaboration-on-the-origins-of-life/) Postdoctoral Fellow\
+[Simons Collaboration on the Origins of Life](https://www.simonsfoundation.org/life-sciences/simons-collaboration-on-the-origins-of-life/) Postdoctoral Fellow\
 Project: [Geodynamic regimes during planetogenesis](https://www.simonsfoundation.org/people/tim-lichtenberg/)\
 10/2019 – 09/2022
 
