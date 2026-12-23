@@ -111,6 +111,7 @@ Transparent, absolutely positioned over page content. CSS-only hover dropdowns u
 npm install          # Install Tailwind dependencies
 hugo server          # Dev server at localhost:1313
 hugo --minify        # Production build
+npm test             # Browser tests (first run: npx playwright install chromium)
 ```
 
 Hugo may grab alternative ports if 1313 is busy — check with `lsof -i :1313`.

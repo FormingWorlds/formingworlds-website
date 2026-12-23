@@ -1,10 +1,12 @@
 # Hugo
 public/
+.test-site/
 resources/_gen/
 hugo_stats.json
 
 # Node
 node_modules/
+test-results/
 
 # OS
 .DS_Store
