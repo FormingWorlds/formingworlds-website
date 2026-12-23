@@ -145,6 +145,9 @@
       if (target.tagName === 'DETAILS') target.open = true;
       target.scrollIntoView();
     }
+    if (window.matchMedia('(min-width: 64rem)').matches) {
+      document.querySelectorAll('details.profile-details').forEach(function (list) { list.open = true; });
+    }
     window.addEventListener('hashchange', openHashDetails);
     openHashDetails();
   })();
