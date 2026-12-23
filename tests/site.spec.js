@@ -277,18 +277,24 @@ test('a click closes and reopens a profile list', async ({ page }) => {
 test('phone menu responds to clicks and the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
-  const button = page.locator('#mobile-menu-btn');
+  const button = page.getByRole('button', { name: 'Menu', exact: true });
   const menu = page.locator('#mobile-menu');
-  await expect(menu).toBeHidden();
+  async function checkMenu(open) {
+    await expect(menu).toBeVisible({ visible: open });
+    await expect(button).toHaveAttribute('aria-expanded', String(open));
+  }
+  await expect(button).toHaveAttribute('aria-controls', 'mobile-menu');
+  await checkMenu(false);
   await button.click();
-  await expect(menu).toBeVisible();
+  await checkMenu(true);
   await button.click();
-  await expect(menu).toBeHidden();
+  await checkMenu(false);
   await button.press('Enter');
-  await expect(menu).toBeVisible();
+  await checkMenu(true);
   await button.press('Space');
-  await expect(menu).toBeHidden();
+  await checkMenu(false);
   await button.click();
+  await checkMenu(true);
   const links = menu.locator('a[href]:visible');
   expect(await links.count()).toBeGreaterThanOrEqual(2);
   const link = menu.locator('a[href^="/"]:not([href="/"]):visible').first();
