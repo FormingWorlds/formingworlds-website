@@ -24,6 +24,8 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
           TZ: Europe/Amsterdam
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
 
   shortlinks:
     runs-on: ubuntu-latest

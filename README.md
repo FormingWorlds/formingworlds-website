@@ -18,6 +18,7 @@ The site is a Hugo static site (the "Field Station" design language, dark by def
 npm install           # Tailwind v4 CLI + tailwindcss
 hugo server           # dev server, usually http://localhost:1313
 hugo --minify         # production build into ./public
+npm test              # browser tests (first run: npx playwright install chromium)
 ```
 
 Hugo picks an alternative port if 1313 is busy. Check with `lsof -i :1313`.
