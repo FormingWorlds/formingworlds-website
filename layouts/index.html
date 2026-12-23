@@ -21,7 +21,7 @@
 
     <!-- Image credit -->
     {{ with $slide.credit }}
-    <div class="absolute bottom-6 right-6 z-20">
+    <div class="hero-credit">
       <p class="text-xs" style="color: rgba(255, 255, 255, 0.10);">{{ . }}</p>
     </div>
     {{ end }}
@@ -30,25 +30,24 @@
 
   <!-- Left arrow -->
   <button onclick="prevSlide()" aria-label="Previous slide"
-          class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
+          class="hero-arrow hero-arrow-prev z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
     ‹
   </button>
 
   <!-- Right arrow -->
   <button onclick="nextSlide()" aria-label="Next slide"
-          class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
+          class="hero-arrow hero-arrow-next z-20 text-white/35 hover:text-white text-4xl transition-colors cursor-pointer select-none">
     ›
   </button>
 
   <!-- Open positions link -->
-  <a href="{{ "/join/positions-2027/" | relURL }}" class="btn-warm btn-sm absolute left-8 md:left-16 z-20" style="bottom: 4.5rem; max-width: calc(100% - 4rem); white-space: normal;">Open positions 2027: postdoc &amp; software engineer →</a>
+  <a href="{{ "/join/positions-2027/" | relURL }}" class="btn-warm btn-sm hero-cta">Open positions 2027: postdoc &amp; software engineer →</a>
 
   <!-- Slide indicator: progress bars (Field Station) -->
-  <div class="absolute bottom-8 left-8 md:left-16 z-20 flex items-center gap-2">
+  <div class="hero-dots">
     {{ range $i, $slide := .Site.Data.slides }}
     <button onclick="goToSlide({{ $i }})" aria-label="Go to slide {{ add $i 1 }}"
-            class="slide-dot transition-all duration-300 cursor-pointer"
-            style="height: 2px; width: {{ if eq $i 0 }}40px{{ else }}22px{{ end }}; background: {{ if eq $i 0 }}var(--color-magma-500){{ else }}rgba(255,255,255,.25){{ end }};"></button>
+            class="slide-dot{{ if eq $i 0 }} is-active{{ end }} transition-all duration-300 cursor-pointer"></button>
     {{ end }}
   </div>
 
@@ -80,8 +79,7 @@
 
   function updateDots() {
     dots.forEach((dot, i) => {
-      dot.style.width = (i === current) ? '40px' : '22px';
-      dot.style.background = (i === current) ? 'var(--color-magma-500)' : 'rgba(255,255,255,.25)';
+      dot.classList.toggle('is-active', i === current);
     });
   }
 
@@ -101,7 +99,15 @@
   function nextSlide() { goToSlide(current + 1); }
   function prevSlide() { goToSlide(current - 1); }
 
-  setInterval(nextSlide, 5000);
+  const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  let slideTimer = null;
+  function syncSlideTimer() {
+    if (slideTimer !== null) { clearInterval(slideTimer); slideTimer = null; }
+    if (!reducedMotion.matches) slideTimer = setInterval(nextSlide, 5000);
+  }
+  syncSlideTimer();
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', syncSlideTimer);
+  else if (reducedMotion.addListener) reducedMotion.addListener(syncSlideTimer);
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'ArrowLeft') prevSlide();
@@ -118,9 +124,9 @@
 <section style="padding-top: 6rem; padding-bottom: 5rem; border-top: 1px solid var(--color-ink-800);">
   <div class="container-site grid md:grid-cols-[1fr_1.4fr] gap-20">
     <div>
-      <h2 class="section-heading" style="font-size: clamp(2.25rem, 3vw + 1rem, 4rem);">
+      <h1 class="section-heading" style="font-size: clamp(2.25rem, 3vw + 1rem, 4rem);">
         {{ .Params.about_heading | default "Forming Worlds Lab." }}
-      </h2>
+      </h1>
       <p class="text-ink-400 mt-5 text-sm">Kapteyn Astronomical Institute · University of Groningen</p>
       <div class="flex flex-wrap items-center gap-3 mt-6">
         <a href="{{ "/research/" | relURL }}" class="btn-primary">Our research</a>

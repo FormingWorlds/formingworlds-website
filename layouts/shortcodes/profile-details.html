@@ -1,0 +1,8 @@
+{{ $title := .Get "title" }}
+{{ $id := .Get "id" }}
+{{ $level := .Get "level" | default "3" }}
+{{ $inner := .Inner | .Page.RenderString }}
+<details class="profile-details" id="{{ $id }}">
+  <summary>{{ if eq $level "4" }}<h4>{{ else }}<h3>{{ end }}{{ $title }}{{ if eq $level "4" }}</h4>{{ else }}</h3>{{ end }}</summary>
+  {{ $inner | safeHTML }}
+</details>

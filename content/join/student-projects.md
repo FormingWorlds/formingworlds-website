@@ -10,7 +10,7 @@ aliases:
 
 Undergraduate and graduate research project opportunities in the Forming Worlds Lab
 
-### Undergraduate Students at RUG & Kapteyn
+<h2 class="prose-as-h3" id="undergraduate-students-at-rug--kapteyn">Undergraduate Students at RUG &amp; Kapteyn</h2>
 
 The Forming Worlds Lab offers BSc and MSc research and thesis projects for Kapteyn and RUG students in the fields of planetary and exoplanetary sciences. For the general research themes, please take a look at [our research page](/research/).
 
@@ -27,6 +27,6 @@ Example project themes include:
 
 For examples of completed student projects, see the [theses section](/publications/#theses) on our publications page.
 
-### External Students
+<h2 class="prose-as-h3" id="external-students">External Students</h2>
 
 Typically, the Forming Worlds Lab cannot support research projects by external students through virtual supervision only. However, depending on the current availability of supervisory capacity and open projects in the group this may change infrequently.

@@ -5,7 +5,7 @@
   <img src="{{ .Params.banner_image | relURL }}" alt="{{ .Title }}" class="absolute inset-0 w-full h-full object-cover object-center">
   <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(8,10,18,.3) 0%, rgba(8,10,18,.05) 40%, rgba(8,10,18,.95));"></div>
   <div class="absolute bottom-0 left-0 right-0 container-site pb-10">
-    <nav class="text-sm text-white/55 mb-4">
+    <nav class="text-sm text-white/55 mb-4" aria-label="Breadcrumb">
       <a href="{{ "join/" | relURL }}" class="hover:text-white">Join</a>
       <span class="mx-2 text-white/35">→</span>
       <span class="text-white">{{ .Title }}</span>
@@ -41,7 +41,7 @@
 {{ else }}
 <article style="padding-top: 6rem; padding-bottom: 4rem;">
   <div class="container-site max-w-3xl">
-    <nav class="text-sm text-ink-400 mb-7">
+    <nav class="text-sm text-ink-400 mb-7" aria-label="Breadcrumb">
       <a href="{{ "join/" | relURL }}" class="hover:text-ink-100">Join</a>
       <span class="mx-2 text-ink-600">→</span>
       <span class="text-ink-100">{{ .Title }}</span>

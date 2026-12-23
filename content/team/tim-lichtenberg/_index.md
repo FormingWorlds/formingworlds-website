@@ -83,7 +83,7 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - 'Dr. Berliner - Dr. Ungewitter' award for M.Sc. thesis, Georg-August-Universität Göttingen, 12/2014
 - Master's diploma awarded 'with distinction', Georg-August-Universität Göttingen, 08/2014
 
-### Grants & Fellowships
+{{< profile-details id="grants--fellowships" title="Grants & Fellowships" >}}
 
 *21 grants and fellowships in total, incl. 16 as PI (~€4M), 5 as Co-I*
 
@@ -109,6 +109,8 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - Conference support grant for [Water during planet formation and evolution](https://waterzurich.github.io/) in 02/2018 (*CHF 10'000*), University of Zurich Graduate Campus, Co-I, 04/2017
 - MERAC Funding and Travel Award (*CHF 5'000*), Swiss Society for Astrophysics & Astronomy, PI, 10/2016
 
+{{< /profile-details >}}
+
 ---
 
 ## Teaching & Mentoring
@@ -122,7 +124,7 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - Tadahiro Kimura, JSPS Postdoctoral Fellow, Kapteyn Institute, 06/2024–03/2026
 - Rob Spaargaren, SNSF Postdoctoral Fellow, Kapteyn Institute, 12/2023–11/2025
 
-### Student Mentoring
+{{< profile-details id="student-mentoring" title="Student Mentoring" >}}
 
 *44 supervised theses and projects in total, incl. 8 PhD, 11 MSc, 16 BSc theses, 9 projects/internships*
 
@@ -172,7 +174,9 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - MSc thesis "[Quantitative Predictions for the Observability of Protoplanetary Collisions](https://drive.google.com/file/d/11xxVOB2yHzR-2vNScXZrRXjS-mU9Bq5k/view)" (co-supervised with Sascha Quanz), Irene Bonati, Institute of Geophysics, ETH Zurich, 12/2016–09/2017
 - Semester project "[2D Numerical Modeling of Pebble Accretion Influence on Planetesimal Evolution](https://drive.google.com/file/d/1oO1dzdy3F6YonfFKbJuMb9f7fz54srNf/view)" (co-supervised with Taras Gerya), Fabio Luchsinger, Institute of Geophysics, ETH Zurich, 08/2016–02/2017
 
-### Lectures and Courses
+{{< /profile-details >}}
+
+{{< profile-details id="lectures-and-courses" title="Lectures and Courses" >}}
 
 *17 courses in total, incl. 11 as lecturer, 6 as teaching/lab assistant*
 
@@ -194,7 +198,9 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - *Introduction to Astro- and Geophysics*, Göttingen University, teaching assistant (~20 students), 03/2013–08/2013
 - *Basic physics lab course*, Göttingen University, lab assistant (~10 students), 09/2012–02/2013
 
-### Advanced Teaching & Research Training Courses
+{{< /profile-details >}}
+
+{{< profile-details id="advanced-teaching--research-training-courses" title="Advanced Teaching & Research Training Courses" >}}
 
 #### Teaching, Education & Supervision
 
@@ -216,13 +222,15 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - Winter school [*From Protoplanetary Disks to Planet Formation*](https://link.springer.com/book/10.1007/978-3-662-58687-7), 45th Saas-Fee Advanced Course, Les Diablerets, CH, 03/2015
 - Summer school *ISSAC 2013: Star & Planet Formation*, UC Santa Cruz, US, 08/2013
 
+{{< /profile-details >}}
+
 ---
 
 ## Outreach & Public Engagement
 
 *50+ outreach activities, incl. 15 media interviews & press features, 5 public talks & 2 panels, 16 blog posts & videos, 22 peer-reviewed Astrobites articles*
 
-### Media Interviews & Press
+{{< profile-details id="media-interviews--press" title="Media Interviews & Press" >}}
 
 - Media interview, [*Earth and Mars May Have Formed in Weirdly Different Ways*](https://www.nytimes.com/2026/10/22/science/space/earth-mars-formed-different.html?unlocked_article_code=1.KlE.MKLX.EBDvj-GQEeTu), The New York Times, 10/2026
 - Media interview, *Astronomen ontdekken de eerste rotsachtige exoplaneet met een atmosfeer*, KIJK Magazine, 07/2026
@@ -240,7 +248,9 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - Press coverage for Lichtenberg+2021 *Science*, [phys.org](https://phys.org/news/2021-01-solar-formation.html), ScienceDaily, UPI, SciTechDaily, and 36+ outlets, 01/2021
 - Press coverage for Lichtenberg+2019 *Nature Astronomy*, [ETH Zurich](https://ethz.ch/en/news-and-events/eth-news/news/2019/02/better-dry-a-rocky-planet-before-use.html), NCCR PlanetS, and 21+ outlets, 02/2019
 
-### Public Talks & Panels
+{{< /profile-details >}}
+
+{{< profile-details id="public-talks--panels" title="Public Talks & Panels" >}}
 
 - Joint public lecture [*Time across scales*](https://brancoweissfellowship.org/news-activities/lecture/branco-weiss-lecture-2025/), Branco Weiss Lecture 2025, ETH Zurich, CH, 11/2025
 - Public talk *Formation and Evolution of Terrestrial Worlds*, DOT Planetarium Groningen, 05/2024
@@ -250,7 +260,9 @@ Abitur 2008; military service 2008–2009 (Schwarzenborn, Germany)\
 - Public talk *Wasser, Wüste, oder Lava: wie entstehen erdähnliche Planeten?*, [Planetarium Göttingen](https://www.planetarium-goettingen.de/Presse/2020/fpg_pr2009_vr_lichtenberg.html), published on [Urknall, Weltall und das Leben](https://www.youtube.com/user/UrknallWeltallLeben) (>34'500 views), 11/2020
 - Public talk *Distant worlds in the computer: planet formation via gravitational instabilities*, Göttingen University, DE, 03/2014
 
-### Blog Posts & Videos
+{{< /profile-details >}}
+
+{{< profile-details id="blog-posts--videos" title="Blog Posts & Videos" >}}
 
 Blog articles and paper summary videos published on [Medium/Forming Worlds](https://medium.com/forming-worlds), [YouTube](https://www.youtube.com/@FormingWorldsLab), and NCCR PlanetS.
 
@@ -290,7 +302,9 @@ Blog articles and paper summary videos published on [Medium/Forming Worlds](http
 - [Are carbon-rich planets just an observational bias?](https://astrobites.org/2015/01/02/are-carbon-rich-planets-just-an-observational-bias/), 01/2015
 - [Orderly disorder: simulations of planet-disk dynamics with AREPO](https://astrobites.org/2014/12/03/orderly-disorder-simulations-of-planet-disk-dynamics-with-arepo/), 12/2014
 
-### Other Activities
+{{< /profile-details >}}
+
+{{< profile-details id="other-activities" title="Other Activities" >}}
 
 - [Letters to a Pre-Scientist](https://prescientist.org/) pen pal, 2019–2020
 - [*Expedition Solar System*](https://focusterra.ethz.ch/en/special-exhibitions/archive/expedition-solar-system.html), Focus Terra science exhibition, ETH Zurich, 2018–2019
@@ -300,13 +314,15 @@ Blog articles and paper summary videos published on [Medium/Forming Worlds](http
 - Q&A visit, primary school, Zurich Seefeld, 06/2015
 - 3D rendering video for Bovino et al. (2014), [ApJL 790, L35](https://doi.org/10.1088/2041-8205/790/2/L35) ([phys.org](https://phys.org/news/2014-07-astrophysicists-formation-oldest-known-star-galaxy.html), INAF, HPC Wire), 07/2014
 
+{{< /profile-details >}}
+
 ---
 
 ## Community Service
 
 [Web of Science Review Profile](https://www.webofscience.com/wos/author/record/1239976)
 
-### External/Co-Examination & Defence Committees
+{{< profile-details id="externalco-examination--defence-committees" title="External/Co-Examination & Defence Committees" >}}
 
 *24 examinations in total, incl. 7 PhD, 2 MSc, 15 BSc*
 
@@ -335,6 +351,8 @@ Blog articles and paper summary videos published on [Medium/Forming Worlds](http
 - Yapeng Zhang, "Isotopes and the characterization of extrasolar planets", PhD thesis, supervisors: Ignas Snellen, Laura Kreidberg, Leiden Observatory, NL, 06/2023
 - Mantas Zilinskas, "Lava Worlds: Characterising atmospheres of impossible nature", PhD thesis, supervisors: Yamila Miguel, Ignas Snellen, Leiden Observatory, NL, 05/2023
 
+{{< /profile-details >}}
+
 ### Refereeing & Panel Service
 
 AGU Advances, Astronomical Journal, Astronomy & Astrophysics, Astrophysical Journal, Astrophysical Journal Letters, Earth and Planetary Science Letters, Elements, Icarus, Journal of Geophysical Research: Planets, Monthly Notices of the Royal Astronomical Society, Nature, Nature Astronomy, Nature Communications, Planetary Science Journal, Proceedings of the National Academy of Sciences, Publications of the Astronomical Society of Australia, Science, Science Advances
@@ -354,7 +372,7 @@ Belgian Research Foundation (FWO), Cambridge University College Fellowships, Dut
 - JWST Cycle 4, GO 8864: [*Surveying Hellish Worlds: Lava Planets as Time Capsules of Thermal Evolution*](https://www.stsci.edu/jwst/science-execution/program-information?id=8864) (100.4 hr), PI: Dang, Co-I, 04/2025–
 - JWST Cycle 2, GO 3860: [*Phase Curve Observations of TOI-561 b To Study Atmosphere-Interior Exchange*](https://www.stsci.edu/jwst/science-execution/program-information?id=3860) (44.2 hr), PI: Teske, Co-I, 02/2023–
 
-#### Consortia & Research Programmes
+{{< profile-details id="consortia--research-programmes" title="Consortia & Research Programmes" level="4" >}}
 
 - [Living Planet: how life and the planet are interdependent and co-evolving](https://www.nwo.nl/en/news/nwa-research-along-routes-by-consortia-round-2025-eleven-consortia-receive-funding-for-research-with-impact), NWO (PI: Egas), Co-I, 11/2026–
 - [NCCR Genesis](https://nccr-genesis.ch/) (Directors: Queloz, Marin Carbonne), contributing expert in the project *Quantifying the detectability of life on exoplanets* (PI: Quanz), 06/2026–
@@ -369,7 +387,9 @@ Belgian Research Foundation (FWO), Cambridge University College Fellowships, Dut
 - [Simons Collaboration on the Origins of Life](https://www.simonsfoundation.org/life-sciences/simons-collaboration-on-the-origins-of-life/) ([SCOL project](https://www.simonsfoundation.org/life-sciences/simons-collaboration-on-the-origins-of-life/)), Postdoctoral Fellow, 10/2019–09/2022
 - [Large Interferometer for Exoplanets (LIFE) Collaboration](https://life-space-mission.com), member, 01/2019–
 
-### Conference & Workshop Organisation
+{{< /profile-details >}}
+
+{{< profile-details id="conference--workshop-organisation" title="Conference & Workshop Organisation" >}}
 
 *30 events in total, incl. 8 as main organiser*
 
@@ -404,7 +424,9 @@ Belgian Research Foundation (FWO), Cambridge University College Fellowships, Dut
 - [*The Origins of Volatiles in Habitable Planets*](https://lsa.umich.edu/mira/workshops-conferences/volatiles-workshop.html), University of Michigan, US, LOC, 10/2017
 - *Water during planet formation and evolution*, PlanetS internal workshop, University of Zurich, CH, SOC, 11/2016
 
-### Academic Associations
+{{< /profile-details >}}
+
+{{< profile-details id="academic-associations" title="Academic Associations" >}}
 
 - [Royal Netherlands Astronomical Society](https://www.kna-rnas.nl/home), 05/2024–
 - [European Association of Geochemistry](https://www.eag.eu.com), 07/2021–
@@ -417,5 +439,7 @@ Belgian Research Foundation (FWO), Cambridge University College Fellowships, Dut
 - [Swiss Society for Astrophysics and Astronomy](https://www.ssaa.ch), 01/2015–01/2024
 - [German Astronomical Society](https://www.astronomische-gesellschaft.de), 11/2013–
 - [German Physical Society](https://www.dpg-physik.de), 11/2010–
+
+{{< /profile-details >}}
 
 ---
