@@ -1,11 +1,11 @@
 {{ define "main" }}
 {{ $pubs := .Site.Data.publications }}
 {{ $sections := slice
-  (dict "key" "research"        "title" "Research articles"                   "one" "research article" "many" "research articles" "anchor" "research-articles" "subsections" (slice (dict "key" "preprints" "title" "Preprints" "anchor" "preprints") (dict "key" "published" "title" "Published & Accepted" "anchor" "published--accepted")))
-  (dict "key" "reviews"         "title" "Reviews"                             "one" "review" "many" "reviews" "anchor" "reviews")
-  (dict "key" "perspectives"    "title" "Perspectives & White Papers"         "one" "perspective or white paper" "many" "perspectives and white papers" "anchor" "perspectives--white-papers")
-  (dict "key" "instrumentation" "title" "Numerical Methods & Instrumentation" "one" "methods or instrumentation paper" "many" "methods and instrumentation papers" "anchor" "numerical-methods--instrumentation")
-  (dict "key" "theses"          "title" "PhD, MSc & BSc Theses"               "one" "thesis" "many" "theses" "anchor" "theses")
+  (dict "key" "research"        "title" "Research articles"                   "anchor" "research-articles" "subsections" (slice (dict "key" "preprints" "title" "Preprints" "anchor" "preprints") (dict "key" "published" "title" "Published & Accepted" "anchor" "published--accepted")))
+  (dict "key" "reviews"         "title" "Reviews"                             "anchor" "reviews")
+  (dict "key" "perspectives"    "title" "Perspectives & White Papers"         "anchor" "perspectives--white-papers")
+  (dict "key" "instrumentation" "title" "Numerical Methods & Instrumentation" "anchor" "numerical-methods--instrumentation")
+  (dict "key" "theses"          "title" "PhD, MSc & BSc Theses"               "anchor" "theses")
 }}
 {{ $linkOrder := slice "scix" "doi" "pdf" }}
 {{ $extraOrder := slice "blog" "video" "news" "article" }}
@@ -82,7 +82,7 @@
         {{ range $section := $sections }}
         {{ $entries := where $pubs "section" $section.key }}
         {{ if $entries }}
-        <section class="pub-section" data-section="{{ $section.key }}" data-one="{{ $section.one }}" data-many="{{ $section.many }}">
+        <section class="pub-section" data-section="{{ $section.key }}">
         <h2 id="{{ $section.anchor }}" style="font-size: 2rem; font-weight: 700; color: var(--color-ink-0); margin-top: 5rem; margin-bottom: 1.25rem;">{{ $section.title }}</h2>
 
         {{ if $section.subsections }}
@@ -183,10 +183,6 @@
     var subsections = Array.prototype.slice.call(document.querySelectorAll('.pub-subsection'));
     var sections = Array.prototype.slice.call(document.querySelectorAll('.pub-section'));
     var total = index.length;
-    var summary = total + ' entries: ' + sections.map(function (sec) {
-      var n = sec.querySelectorAll('.pub-entry').length;
-      return n + ' ' + sec.getAttribute(n === 1 ? 'data-one' : 'data-many');
-    }).join(', ');
 
     function updateDividers() {
       dividers.forEach(function (div) {
@@ -221,7 +217,7 @@
       clearBtn.hidden = !raw;
       emptyEl.hidden = shown > 0;
       if (!tokens.length) {
-        countEl.textContent = summary;
+        countEl.textContent = total + ' entries across research articles, reviews, perspectives and white papers, methods and instrumentation papers, and theses';
       } else {
         countEl.textContent = shown + ' of ' + total + (shown === 1 ? ' match' : ' matches');
       }

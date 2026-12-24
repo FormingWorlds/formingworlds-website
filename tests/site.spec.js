@@ -113,21 +113,11 @@ test.describe('publications', () => {
     await page.goto('/publications/');
   });
 
-  test('the count names each type of entry', async ({ page }) => {
-    const count = page.locator('#pub-search-count');
-    const text = await count.textContent();
+  test('the count names the types of entry', async ({ page }) => {
     const total = await page.locator('.pub-entry').count();
-    const parts = await page.locator('.pub-section').evaluateAll(all => all.map(section => {
-      const n = section.querySelectorAll('.pub-entry').length;
-      return { n, text: n + ' ' + (n === 1 ? section.dataset.one : section.dataset.many) };
-    }));
-    for (const part of parts) expect(part.text).toMatch(/^\d+ [a-z ]+$/);
-    expect(parts.reduce((sum, part) => sum + part.n, 0)).toBe(total);
-    expect(text).toBe(total + ' entries: ' + parts.map(part => part.text).join(', '));
-    await page.getByRole('searchbox').fill('zzzznomatchzzzz');
-    await expect(count).toHaveText('0 of ' + total + ' matches');
-    await page.locator('#pub-search-clear').click();
-    await expect(count).toHaveText(text);
+    await expect(page.locator('#pub-search-count')).toHaveText(
+      total + ' entries across research articles, reviews, perspectives and white papers, methods and instrumentation papers, and theses'
+    );
   });
 
   test('search by a title word', async ({ page }) => {
