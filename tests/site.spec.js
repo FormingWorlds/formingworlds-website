@@ -113,6 +113,13 @@ test.describe('publications', () => {
     await page.goto('/publications/');
   });
 
+  test('the count names the types of entry', async ({ page }) => {
+    const total = await page.locator('.pub-entry').count();
+    await expect(page.locator('#pub-search-count')).toHaveText(
+      total + ' entries across research articles, reviews, perspectives and white papers, methods and instrumentation papers, and theses'
+    );
+  });
+
   test('search by a title word', async ({ page }) => {
     const entries = page.locator('.pub-entry');
     const titles = await entries.locator('.pub-title').allTextContents();
