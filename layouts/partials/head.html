@@ -43,8 +43,10 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta name="twitter:card" content="summary_large_image">
 
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="{{ "img/brand/favicon.png" | relURL }}">
+<!-- Favicon: the SVG comes last, since browsers take the last of equally good icons -->
+<link rel="icon" type="image/png" sizes="96x96" href="{{ "img/brand/icon-96.png" | relURL }}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "img/brand/icon.svg" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "img/brand/apple-touch-icon.png" | relURL }}">
 
 <!-- RSS autodiscovery -->
 {{ with .OutputFormats.Get "rss" -}}
