@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- The planet with its trails from the lab logo, inside the safe circle of a maskable icon.
+       Ground ink-950, trails signal-400, ring ink-0, planet signal-500. -->
+  <rect width="512" height="512" fill="#010305"/>
+  <g transform="translate(280 313) scale(.95) rotate(-22.6)" fill="none" stroke="#4DAAD8" stroke-width="28" stroke-linecap="round">
+    <path d="M-126 -138V0A126 126 0 0 0 126 0V-190M-44 -134V-256M44 -134V-222"/>
+    <circle r="68" fill="#0072A1" stroke="#FFFFFF" stroke-width="24"/>
+  </g>
+</svg>

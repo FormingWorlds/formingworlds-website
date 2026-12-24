@@ -37,7 +37,8 @@ test('links and files', async ({ page, baseURL }) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           const links = [];
           for (const [selector, attr] of [['a[href]', 'href'], ['img[src]', 'src'],
-            ['[data-src]', 'data-src'], ['[data-bg]', 'data-bg']]) {
+            ['[data-src]', 'data-src'], ['[data-bg]', 'data-bg'],
+            ['link[rel="icon"], link[rel="apple-touch-icon"]', 'href']]) {
             for (const el of doc.querySelectorAll(selector)) links.push(el.getAttribute(attr));
           }
           const targets = [...doc.querySelectorAll('[id]')].map(el => el.id);
@@ -95,6 +96,7 @@ for (const width of [360, 1440]) {
         const response = await page.goto(url, { waitUntil: 'networkidle' });
         expect(response.status()).toBe(200);
         expect(await page.locator('h1').count()).toBe(1);
+        expect(await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').count()).toBe(3);
         await page.locator('details').evaluateAll(items => items.forEach(item => { item.open = true; }));
         const overflow = await page.evaluate(() =>
           document.documentElement.scrollWidth - document.documentElement.clientWidth
