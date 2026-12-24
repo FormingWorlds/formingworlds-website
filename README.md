@@ -107,7 +107,7 @@ The `navy-*`, `sky-*`, and `accent-*` tokens from the original Wix port still ex
 AuthorA X, **T Lichtenberg**, AuthorB Y. [Title.](scix_arxiv-stable_URL) *Journal* vol, page (year). [pdf](arxiv_pdf_url)
 ```
 
-The list is split by year via `.year-divider` headings (most recent first, with everything up to and including 2022 collapsed under "≤ 2022"). The sidebar links (ADS, SciX, arXiv, Google Scholar) are defined in `layouts/publications/list.html` and duplicated for the mobile pill nav.
+The list is split by year via `.year-divider` headings (most recent first, with everything up to and including 2022 collapsed under "≤ 2022"). The sidebar links (SciX, arXiv, Google Scholar) are defined in `layouts/publications/list.html` and duplicated for the mobile pill nav.
 
 ## Deployment
 

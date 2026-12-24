@@ -95,7 +95,7 @@ Team member groups: `lead`, `postdoc`, `phd`, `student`, `staff`, `alumni`. Curr
 AuthorA X, **T Lichtenberg**, AuthorB Y. [Title.](ADS_URL) *Journal* vol, page (year). [pdf](arxiv_pdf_url)
 ```
 
-Sidebar links (ADS, SciX, arXiv, Google Scholar) are in `layouts/publications/list.html`, duplicated for mobile and desktop views.
+Sidebar links (SciX, arXiv, Google Scholar) are in `layouts/publications/list.html`, duplicated for mobile and desktop views.
 
 ### Navbar
 
