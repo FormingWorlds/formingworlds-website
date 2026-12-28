@@ -312,6 +312,355 @@ test('phone menu responds to clicks and the keyboard', async ({ page }) => {
   await expect(page).toHaveURL(href);
 });
 
+test.describe('desktop menus', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  const menus = ['Research', 'Join', 'Contact'];
+  const wordOf = (page, menu) => page.locator('.nav-link', { hasText: menu });
+  const arrowOf = (page, menu) => page.getByRole('button', { name: menu + ' submenu', exact: true });
+  const listOf = (page, menu) => page.locator('#submenu-' + menu.toLowerCase());
+  const mouseAway = page => page.mouse.move(640, 700);
+
+  // Checks which of the three lists is visible
+  async function expectShown(page, open) {
+    for (const menu of menus) await expect(listOf(page, menu)).toBeVisible({ visible: menu === open });
+  }
+
+  // Checks the state and the display of all three menus
+  async function expectOpen(page, open) {
+    for (const menu of menus) {
+      await expect(arrowOf(page, menu)).toHaveAttribute('aria-expanded', String(menu === open));
+    }
+    await expectShown(page, open);
+  }
+
+  async function tabTo(page, target) {
+    for (let i = 0; i < 20 && !await target.evaluate(el => el === document.activeElement); i++) {
+      await page.keyboard.press('Tab');
+    }
+    await expect(target).toBeFocused();
+  }
+
+  for (const menu of menus) {
+    test('the keyboard opens and closes the menu ' + menu, async ({ page }) => {
+      await page.goto('/');
+      const arrow = arrowOf(page, menu);
+      const links = listOf(page, menu).locator('a');
+      await tabTo(page, wordOf(page, menu));
+      await page.keyboard.press('Tab');
+      await expect(arrow).toBeFocused();
+      await expectOpen(page, null);
+      await page.keyboard.press('Enter');
+      await expectOpen(page, menu);
+      await page.keyboard.press('Space');
+      await expectOpen(page, null);
+      await page.keyboard.press('Space');
+      await page.keyboard.press('Tab');
+      await expect(links.first()).toBeFocused();
+      await expectOpen(page, menu);
+      await page.keyboard.press('Escape');
+      await expectOpen(page, null);
+      await expect(arrow).toBeFocused();
+      await page.keyboard.press('Enter');
+      for (const link of await links.all()) {
+        await page.keyboard.press('Tab');
+        await expect(link).toBeFocused();
+      }
+      await expectOpen(page, menu);
+      await page.keyboard.press('Tab');
+      await expectOpen(page, null);
+    });
+  }
+
+  for (const [menu, next] of [['Research', 'Join'], ['Join', 'Contact'], ['Contact', 'Research']]) {
+    test('the mouse opens ' + menu + ' and Escape closes it under the resting mouse', async ({ page }) => {
+      await page.goto('/');
+      await expectOpen(page, null);
+      await wordOf(page, menu).hover();
+      await expectOpen(page, menu);
+      await listOf(page, menu).locator('a').last().hover();
+      await expectOpen(page, menu);
+      await wordOf(page, menu).hover();
+      await page.keyboard.press('Escape');
+      await expectOpen(page, null);
+      await expect(arrowOf(page, menu)).not.toBeFocused();
+      await mouseAway(page);
+      await wordOf(page, menu).hover();
+      await expectOpen(page, menu);
+      await wordOf(page, next).hover();
+      await expectOpen(page, next);
+      await mouseAway(page);
+      await expectOpen(page, null);
+    });
+  }
+
+  for (const menu of menus) {
+    test('straight mouse paths from ' + menu + ' to its links keep the menu open', async ({ page }) => {
+      test.slow();
+      await page.goto('/team/');
+      // Records the open menus at each mouse event
+      await page.evaluate(() => document.addEventListener('pointermove', () => window.seen?.push(
+        [...document.querySelectorAll('.submenu-btn[aria-expanded="true"]')].map(arrow => arrow.ariaLabel).join())));
+      const links = listOf(page, menu).locator('a');
+      // The lower edge of the open arrow lies above the list
+      await wordOf(page, menu).hover();
+      await arrowOf(page, menu).hover({ trial: true, timeout: 3000, position: { x: 12, y: 42 } });
+      for (const link of [links.first(), links.last()]) {
+        for (const side of ['left', 'right']) {
+          await mouseAway(page);
+          await wordOf(page, menu).hover();
+          await expectOpen(page, menu);
+          // From the lower corner of the word, where a path crosses the place of the neighbour's arrow
+          const word = await wordOf(page, menu).boundingBox();
+          await page.mouse.move(word.x + word.width * (side === 'left' ? 0.05 : 0.95), word.y + word.height * 0.9);
+          const { x, y, width, height } = await link.boundingBox();
+          await page.evaluate(() => { window.seen = []; });
+          // Small steps, because the crossing is only 4 px long
+          await page.mouse.move(side === 'left' ? x + 1 : x + width - 1, y + height / 2, { steps: 60 });
+          const seen = await page.evaluate(() => window.seen);
+          expect(seen.length).toBeGreaterThanOrEqual(60);
+          expect([...new Set(seen)], side + ' end of ' + await link.textContent()).toEqual([menu + ' submenu']);
+        }
+      }
+    });
+  }
+
+  for (const [hovered, other] of [['Research', 'Join'], ['Join', 'Research']]) {
+    test('only ' + other + ' is open while the mouse rests on ' + hovered, async ({ page }) => {
+      await page.goto('/');
+      await wordOf(page, hovered).hover();
+      await expectOpen(page, hovered);
+      // A bare click, as from a screen reader, moves neither the focus nor the mouse
+      await arrowOf(page, other).dispatchEvent('click');
+      await expectOpen(page, other);
+      await mouseAway(page);
+      await expectOpen(page, other);
+      await wordOf(page, hovered).hover();
+      await expectOpen(page, hovered);
+      await tabTo(page, arrowOf(page, other));
+      await page.keyboard.press('Enter');
+      await expectOpen(page, other);
+    });
+  }
+
+  test('mouse movement keeps a menu open that has the keyboard focus', async ({ page }) => {
+    await page.goto('/');
+    const link = listOf(page, 'Research').locator('a').first();
+    await tabTo(page, arrowOf(page, 'Research'));
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');
+    for (const menu of ['Join', 'Research']) {
+      await wordOf(page, menu).hover();
+      await expectOpen(page, 'Research');
+      await mouseAway(page);
+      await expectOpen(page, 'Research');
+      await expect(link).toBeFocused();
+    }
+  });
+
+  test('the mouse works while the word or the arrow has the keyboard focus', async ({ page }) => {
+    await page.goto('/');
+    for (const target of [wordOf(page, 'Research'), arrowOf(page, 'Research')]) {
+      await tabTo(page, target);
+      await wordOf(page, 'Research').hover();
+      await expectOpen(page, 'Research');
+      await wordOf(page, 'Join').hover();
+      await expectOpen(page, 'Join');
+      await mouseAway(page);
+      await expectOpen(page, null);
+    }
+  });
+
+  test('Escape leaves the focus on the word', async ({ page }) => {
+    await page.goto('/');
+    await tabTo(page, wordOf(page, 'Research'));
+    await wordOf(page, 'Research').hover();
+    await expectOpen(page, 'Research');
+    await page.keyboard.press('Escape');
+    await expectOpen(page, null);
+    await expect(wordOf(page, 'Research')).toBeFocused();
+  });
+
+  test('a menu closes when the focus lands elsewhere after a loss', async ({ page }) => {
+    await page.goto('/');
+    await arrowOf(page, 'Research').press('Enter');
+    await expectOpen(page, 'Research');
+    await arrowOf(page, 'Research').blur();
+    await expectOpen(page, 'Research');
+    await wordOf(page, 'Team').focus();
+    await expectOpen(page, null);
+  });
+
+  test('a mouse click on the arrow neither closes nor pins a menu', async ({ page }) => {
+    await page.goto('/');
+    const arrow = arrowOf(page, 'Research');
+    await arrow.click();
+    await expectOpen(page, 'Research');
+    await page.mouse.down();
+    await page.keyboard.press('Shift');
+    await page.mouse.up();
+    await expectOpen(page, 'Research');
+    // After Escape a click opens the menu again under the resting mouse
+    await page.keyboard.press('Escape');
+    await expectOpen(page, null);
+    await page.mouse.down();
+    await page.mouse.up();
+    await expectOpen(page, 'Research');
+    await mouseAway(page);
+    await expectOpen(page, null);
+    // The arrow has the keyboard focus before the click
+    await wordOf(page, 'Research').focus();
+    await page.keyboard.press('Tab');
+    await expect(arrow).toBeFocused();
+    await page.keyboard.press('Enter');
+    await arrow.click();
+    await expectOpen(page, 'Research');
+    await mouseAway(page);
+    await expectOpen(page, null);
+  });
+
+  test('a press outside closes a menu', async ({ page }) => {
+    await page.goto('/');
+    await mouseAway(page);
+    await arrowOf(page, 'Join').press('Enter');
+    await expectOpen(page, 'Join');
+    await page.mouse.down();
+    await expectOpen(page, null);
+  });
+
+  test('all menus are closed after Back', async ({ page }) => {
+    await page.goto('/');
+    await arrowOf(page, 'Research').click();
+    await listOf(page, 'Research').getByRole('link', { name: 'Publications' }).click();
+    await expect(page).toHaveURL('/publications/');
+    await mouseAway(page);
+    await page.goBack();
+    await expectOpen(page, null);
+    // The test browser has no page cache, so the event that precedes caching is sent by hand
+    await arrowOf(page, 'Research').press('Enter');
+    await expectOpen(page, 'Research');
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    await expectOpen(page, null);
+  });
+
+  test('each arrow names the list beside it and no ID occurs twice', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.submenu-btn')).toHaveCount(menus.length);
+    for (const menu of menus) {
+      const id = 'submenu-' + menu.toLowerCase();
+      await expect(arrowOf(page, menu)).toHaveAttribute('aria-controls', id);
+      await expect(arrowOf(page, menu).locator('xpath=following-sibling::*[1]')).toHaveAttribute('id', id);
+      await expect(arrowOf(page, menu).locator('xpath=preceding-sibling::*[1]')).toHaveText(menu);
+    }
+    const ids = await page.locator('[id]').evaluateAll(all => all.map(el => el.id));
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
+  test('each arrow shows an icon that turns while its list is open', async ({ page }) => {
+    await page.goto('/');
+    for (const menu of menus) {
+      const icon = arrowOf(page, menu).locator('svg');
+      await expect(icon.locator('path')).toBeVisible();
+      const closed = await icon.evaluate(el => getComputedStyle(el).transform);
+      await arrowOf(page, menu).press('Enter');
+      await expect(icon).not.toHaveCSS('transform', closed);
+      await arrowOf(page, menu).press('Enter');
+      await expect(icon).toHaveCSS('transform', closed);
+    }
+  });
+
+  for (const width of [768, 1024]) {
+    test('words and arrows fit on one line at ' + width + ' px', async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of ['/', '/team/']) {
+        await page.goto(path);
+        const tops = await page.locator('.nav-link').evaluateAll(links => links.flatMap(link =>
+          [...link.getClientRects()].map(rect => Math.round(rect.top))));
+        expect(tops.length).toBeGreaterThanOrEqual(menus.length);
+        expect(new Set(tops).size).toBe(1);
+        await expect(page.locator('.submenu-btn:visible')).toHaveCount(menus.length);
+        for (const menu of menus) {
+          const word = await wordOf(page, menu).boundingBox();
+          const arrow = await arrowOf(page, menu).boundingBox();
+          expect(arrow.width).toBeGreaterThanOrEqual(24);
+          expect(arrow.height).toBeGreaterThanOrEqual(24);
+          const middle = arrow.y + arrow.height / 2;
+          expect(middle).toBeGreaterThan(word.y);
+          expect(middle).toBeLessThan(word.y + word.height);
+        }
+        const overlaps = await page.locator('nav[aria-label="Main"]').evaluate(nav => {
+          const parts = [...nav.querySelectorAll('a[aria-label], .nav-link, .submenu-btn, #theme-toggle')];
+          const rects = parts.map(el => el.getBoundingClientRect());
+          return rects.slice(1).filter((rect, i) => rect.left < rects[i].right - 0.5).length;
+        });
+        expect(overlaps).toBe(0);
+        expect(await page.evaluate(() =>
+          document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+        // A smaller browser font keeps the target size
+        await page.evaluate(() => { document.documentElement.style.fontSize = '12px'; });
+        expect((await arrowOf(page, 'Join').boundingBox()).width).toBeGreaterThanOrEqual(24);
+      }
+    });
+  }
+
+  test.describe('on a touch screen', () => {
+    test.use({ hasTouch: true, isMobile: true, viewport: { width: 1024, height: 768 } });
+
+    const firstPage = { Research: '/publications/', Join: '/code-of-conduct/', Contact: '/contact/getting-to-kapteyn/' };
+    for (const menu of menus) {
+      test('taps open and close the menu ' + menu + ' and follow its link', async ({ page }) => {
+        await page.goto('/team/');
+        expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(false);
+        await expectOpen(page, null);
+        await arrowOf(page, menu).tap();
+        await expectOpen(page, menu);
+        await arrowOf(page, menu).tap();
+        await expectOpen(page, null);
+        await arrowOf(page, menu).tap();
+        await page.locator('h1').tap();
+        await expectOpen(page, null);
+        await arrowOf(page, menu).tap();
+        await listOf(page, menu).locator('a[href^="/"]').first().tap();
+        await expect(page).toHaveURL(firstPage[menu]);
+      });
+    }
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('the lists open on hover and on focus of the word', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('.submenu-btn')).toHaveCount(menus.length);
+      await expect(page.locator('.submenu-btn:visible')).toHaveCount(0);
+      for (const [menu, other] of [['Research', 'Join'], ['Join', 'Contact'], ['Contact', 'Research']]) {
+        const link = listOf(page, menu).locator('a').first();
+        await expectShown(page, null);
+        await wordOf(page, menu).hover();
+        await expectShown(page, menu);
+        await mouseAway(page);
+        await expectShown(page, null);
+        await wordOf(page, menu).focus();
+        await expectShown(page, menu);
+        await page.keyboard.press('Tab');
+        await expect(link).toBeFocused();
+        await expectShown(page, menu);
+        // The list with the focus stays the only one while the mouse is on another word
+        await wordOf(page, other).hover();
+        await expectShown(page, menu);
+        await mouseAway(page);
+        await link.blur();
+      }
+      // A word without a list does not stop the hover
+      await wordOf(page, 'Team').focus();
+      for (const menu of menus) {
+        await wordOf(page, menu).hover();
+        await expectShown(page, menu);
+      }
+      await expect(wordOf(page, 'Team')).toBeFocused();
+    });
+  });
+});
+
 test.describe('front page slideshow', () => {
   test.beforeEach(async ({ page }) => {
     const now = Date.now();

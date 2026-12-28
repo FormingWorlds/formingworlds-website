@@ -19,9 +19,10 @@
       {{ range .Site.Menus.main }}
       {{ $active := or (eq $.RelPermalink (.URL | relURL)) (and (ne .URL "/") (hasPrefix $.RelPermalink (.URL | relURL))) }}
       {{ if eq .Name "Research" }}
-      <li class="relative group">
+      <li class="relative">
         <a href="{{ .URL | relURL }}" class="nav-link{{ if $active }} nav-link-active{{ end }}">{{ .Name }}</a>
-        <ul class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
+        {{ partial "submenu-button.html" (dict "name" .Name "list" "submenu-research") }}
+        <ul id="submenu-research" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
           <li class="bg-ink-900/95 backdrop-blur-sm border border-ink-800 py-2 w-56 rounded-sm">
             <a href="{{ "/publications/" | relURL }}" class="block px-4 py-2 text-sm text-ink-200 hover:text-ink-0 hover:bg-ink-850">Publications</a>
             <a href="{{ $.Site.Params.github }}" target="_blank" rel="noopener" class="block px-4 py-2 text-sm text-ink-200 hover:text-ink-0 hover:bg-ink-850">Code</a>
@@ -30,9 +31,10 @@
         </ul>
       </li>
       {{ else if eq .Name "Join" }}
-      <li class="relative group">
+      <li class="relative">
         <a href="{{ .URL | relURL }}" class="nav-link{{ if $active }} nav-link-active{{ end }}">{{ .Name }}</a>
-        <ul class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
+        {{ partial "submenu-button.html" (dict "name" .Name "list" "submenu-join") }}
+        <ul id="submenu-join" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
           <li class="bg-ink-900/95 backdrop-blur-sm border border-ink-800 py-2 w-56 rounded-sm">
             <a href="{{ "/code-of-conduct/" | relURL }}" class="block px-4 py-2 text-sm text-ink-200 hover:text-ink-0 hover:bg-ink-850">Code of Conduct</a>
             <a href="{{ "/join/positions-2027/" | relURL }}" class="block px-4 py-2 text-sm text-magma-300 hover:text-ink-0 hover:bg-ink-850">Open Positions 2027</a>
@@ -44,9 +46,10 @@
         </ul>
       </li>
       {{ else if eq .Name "Contact" }}
-      <li class="relative group">
+      <li class="relative">
         <a href="{{ .URL | relURL }}" class="nav-link{{ if $active }} nav-link-active{{ end }}">{{ .Name }}</a>
-        <ul class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
+        {{ partial "submenu-button.html" (dict "name" .Name "list" "submenu-contact") }}
+        <ul id="submenu-contact" class="hidden absolute top-full left-1/2 -translate-x-1/2 mt-0 pt-3">
           <li class="bg-ink-900/95 backdrop-blur-sm border border-ink-800 py-2 w-56 rounded-sm">
             <a href="{{ "/contact/getting-to-kapteyn/" | relURL }}" class="block px-4 py-2 text-sm text-ink-200 hover:text-ink-0 hover:bg-ink-850">Getting to Kapteyn</a>
           </li>
@@ -147,6 +150,37 @@
       btn.setAttribute('aria-expanded', String(!closed));
       hamburger.classList.toggle('hidden');
       closeIcon.classList.toggle('hidden');
+    });
+
+    // Desktop submenus: aria-expanded holds the state, main.css shows the list from it
+    const arrows = [...document.querySelectorAll('.submenu-btn')];
+    const opened = () => arrows.find(arrow => arrow.getAttribute('aria-expanded') === 'true');
+    // Opens one list and closes the others; without an arrow it closes all
+    const show = open => arrows.forEach(arrow => arrow.setAttribute('aria-expanded', String(arrow === open)));
+    const closeOutside = e => { if (!opened()?.parentElement.contains(e.target)) show(); };
+    let pointer; // type of the last press
+    // Mouse movement changes nothing while a link of the open list has the keyboard focus
+    const held = () => opened()?.nextElementSibling.querySelector(':focus-visible');
+    const onMouse = act => e => { if (e.pointerType === 'mouse' && !held()) act(); };
+    arrows.forEach(arrow => {
+      arrow.hidden = false;
+      arrow.parentElement.addEventListener('pointerenter', onMouse(() => show(arrow)));
+      arrow.parentElement.addEventListener('pointerleave', onMouse(() => { if (opened() === arrow) show(); }));
+      // A mouse click keeps the list that the hover has opened; a key (detail 0) and a tap switch it
+      arrow.addEventListener('click', e => {
+        const mouse = e.detail > 0 && pointer === 'mouse';
+        show(mouse || opened() !== arrow ? arrow : null);
+      });
+    });
+    document.addEventListener('pointerdown', e => { pointer = e.pointerType; closeOutside(e); });
+    document.addEventListener('focusin', closeOutside);
+    window.addEventListener('pagehide', () => show());
+    document.addEventListener('keydown', e => {
+      const arrow = e.key === 'Escape' && opened();
+      if (!arrow) return;
+      const inList = arrow.nextElementSibling.contains(document.activeElement);
+      show();
+      if (inList) arrow.focus();
     });
   })();
 </script>
