@@ -99,7 +99,16 @@ Sidebar links (SciX, arXiv, Google Scholar) are in `layouts/publications/list.ht
 
 ### Navbar
 
-Transparent, absolutely positioned over page content. CSS-only hover dropdowns using Tailwind `group`/`group-hover:block`. Active page highlighted with `.nav-link-active` (signal-300). Uses URL comparison (`eq $.RelPermalink`) for active state.
+Transparent, absolutely positioned over page content on the home page; a solid bar on the other pages. The active word has `.nav-link-active` (signal-300): its URL equals `$.RelPermalink`, or `$.RelPermalink` starts with it (`hasPrefix`, for every URL except `/`).
+
+The desktop menus Research, Join and Contact each have an arrow button after the word (`partials/submenu-button.html`, class `.submenu-btn`). `aria-expanded` on this button is the only state: `main.css` derives the visible list and the turned arrow from it, and the inline script in `partials/header.html` sets it. At most one list is open.
+
+- **Mouse**: the list opens when the mouse enters the menu item and closes when it leaves. A click on the arrow leaves the list open.
+- **Keyboard and touch**: Enter, Space or a tap on the arrow opens and closes the list. While a link of the open list has the keyboard focus, mouse movement changes nothing.
+- **Closing**: Escape (the focus goes to the arrow when it was inside the list, and otherwise stays where it is), a press outside, a focus that lands outside, and leaving the page (`pagehide`).
+- **Without JavaScript**: the arrow keeps its `hidden` attribute, and CSS opens the list on `:focus-within` of the item, and on `:hover` while no item with a list has the focus.
+
+The arrow stands in the gap after its word (`gap-9`) and adds no width, so the bar fits on one line from the `md` breakpoint (48rem, 768px at the default font size) up. A new submenu needs `relative` on the list item, the partial directly before its `<ul>`, and a unique list `id` with the prefix `submenu-`; copy the classes of the `<ul>` from a present list.
 
 ### Sub-page hero banners
 
